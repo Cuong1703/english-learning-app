@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sổ Tay Học Tiếng Anh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF8F0;
+    --paper-line:#DCE6F0;
+    --margin-red:#C1443D;
+    --ink:#20283D;
+    --ink-soft:#5B6478;
+    --mint:#3E8E7E;
+    --mint-soft:#E4F2EE;
+    --highlight:#F4C95D;
+    --card-shadow: 0 2px 0 rgba(32,40,61,0.06), 0 10px 24px -12px rgba(32,40,61,0.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      repeating-linear-gradient(var(--paper) 0px, var(--paper) 31px, var(--paper-line) 32px),
+      var(--paper);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    position:relative;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    top:0; bottom:0; left:56px;
+    width:3px;
+    background:var(--margin-red);
+    opacity:0.35;
+    z-index:0;
+  }
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:980px;
+    margin:0 auto;
+    padding:28px 28px 60px 78px;
+  }
+  header{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+    padding-bottom:16px;
+    border-bottom:2px dashed rgba(32,40,61,0.15);
+  }
+  .brand h1{
+    font-family:'Kalam',cursive;
+    font-size:2.5rem;
+    margin:0 0 2px 0;
+    color:var(--ink);
+    line-height:1;
+  }
+  .brand h1 span{color:var(--mint);}
+  .brand p{margin:0; color:var(--ink-soft); font-size:0.95rem;}
+  .stats{
+    display:flex; gap:10px;
+  }
+  .stat-pill{
+    background:#fff;
+    border:1.5px solid rgba(32,40,61,0.12);
+    border-radius:10px;
+    padding:8px 14px;
+    box-shadow:var(--card-shadow);
+    text-align:center;
+    min-width:78px;
+  }
+  .stat-pill b{display:block; font-size:1.2rem; color:var(--mint);}
+  .stat-pill span{font-size:0.68rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.04em;}
+
+  nav.tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:24px;
+    flex-wrap:wrap;
+  }
+  nav.tabs button{
+    font-family:'Kalam',cursive;
+    font-size:1.05rem;
+    padding:9px 20px 7px;
+    border:2px solid var(--ink);
+    background:#fff;
+    border-radius:9px 9px 3px 3px;
+    cursor:pointer;
+    color:var(--ink);
+    box-shadow: 3px 3px 0 rgba(32,40,61,0.12);
+    transition: transform .12s ease;
+  }
+  nav.tabs button:hover{ transform: translateY(-2px); }
+  nav.tabs button.active{
+    background:var(--ink);
+    color:var(--paper);
+    box-shadow: 3px 3px 0 var(--mint);
+  }
+
+  section.panel{ display:none; animation: fadeIn .25s ease; }
+  section.panel.active{ display:block; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+  /* ---------- FLASHCARDS ---------- */
+  .flash-controls{
+    display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:18px;
+  }
+  select, .btn{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:0.9rem;
+    padding:9px 14px;
+    border-radius:8px;
+    border:1.5px solid rgba(32,40,61,0.18);
+    background:#fff;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .btn.primary{ background:var(--mint); color:#fff; border-color:var(--mint); }
+  .btn.ghost{ background:transparent; }
+  .btn:hover{ filter:brightness(0.97); }
+
+  .card-stage{
+    perspective:1400px;
+    max-width:460px;
+    margin:0 auto 18px;
+    height:280px;
+  }
+  .flashcard{
+    width:100%; height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition: transform .5s cubic-bezier(.4,.2,.2,1);
+    cursor:pointer;
+  }
+  .flashcard.flipped{ transform: rotateY(180deg); }
+  .face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    border-radius:14px;
+    border:2px solid var(--ink);
+    box-shadow: var(--card-shadow);
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center;
+    padding:24px;
+    background:#fff;
+  }
+  .face.back{ transform: rotateY(180deg); background:var(--mint-soft); }
+  .tag-chip{
+    position:absolute; top:14px; left:14px;
+    background:var(--highlight);
+    border-radius:6px;
+    padding:3px 10px;
+    font-size:0.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    border:1.5px solid var(--ink);
+  }
+  .word-main{ font-family:'Kalam',cursive; font-size:2.2rem; margin:0; }
+  .ipa{ font-family:'JetBrains Mono',monospace; color:var(--ink-soft); margin-top:6px; font-size:1rem; }
+  .speak-btn{
+    margin-top:14px;
+    border:1.5px solid var(--ink);
+    background:#fff;
+    border-radius:50%;
+    width:42px; height:42px;
+    font-size:1.1rem;
+    cursor:pointer;
+  }
+  .meaning-vi{ font-size:1.4rem; font-weight:700; }
+  .example{ margin-top:12px; font-size:0.95rem; color:var(--ink-soft); font-style:italic; max-width:360px; }
+  .hint{ font-size:0.8rem; color:var(--ink-soft); margin-top:10px; }
+
+  .card-nav{ display:flex; justify-content:center; gap:12px; align-items:center; }
+  .progress-track{
+    max-width:460px; margin:14px auto 0; height:8px; background:rgba(32,40,61,0.1);
+    border-radius:6px; overflow:hidden;
+  }
+  .progress-fill{ height:100%; background:var(--mint); width:0%; transition:width .3s ease; }
+
+  /* ---------- WORD LIST ---------- */
+  .word-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin-top:16px;
+  }
+  .word-item{
+    background:#fff; border:1.5px solid rgba(32,40,61,0.15); border-radius:10px; padding:12px 14px;
+    box-shadow:var(--card-shadow);
+  }
+  .word-item .w{ font-weight:700; }
+  .word-item .m{ color:var(--mint); font-size:0.9rem; }
+  .search-bar{ width:100%; max-width:340px; }
+
+  /* ---------- QUIZ ---------- */
+  .quiz-box{
+    background:#fff; border:2px solid var(--ink); border-radius:14px; padding:26px;
+    max-width:600px; margin:0 auto; box-shadow:var(--card-shadow);
+  }
+  .quiz-progress{ font-size:0.85rem; color:var(--ink-soft); margin-bottom:6px; }
+  .quiz-question{ font-family:'Kalam',cursive; font-size:1.6rem; margin:6px 0 20px; }
+  .quiz-options{ display:grid; gap:10px; }
+  .quiz-option{
+    text-align:left; padding:12px 16px; border-radius:9px; border:1.5px solid rgba(32,40,61,0.2);
+    background:var(--paper); cursor:pointer; font-size:1rem; font-family:'Inter',sans-serif;
+  }
+  .quiz-option:hover{ border-color:var(--mint); }
+  .quiz-option.correct{ background:#DFF3E6; border-color:#2E8B57; font-weight:700; }
+  .quiz-option.wrong{ background:#FBE2E1; border-color:var(--margin-red); }
+  .quiz-option[disabled]{ cursor:default; }
+  .quiz-result{ text-align:center; }
+  .quiz-result .big{ font-family:'Kalam',cursive; font-size:3rem; color:var(--mint); }
+
+  /* ---------- GRAMMAR ---------- */
+  .accordion-item{
+    background:#fff; border:1.5px solid rgba(32,40,61,0.15); border-radius:10px; margin-bottom:10px;
+    overflow:hidden; box-shadow:var(--card-shadow);
+  }
+  .accordion-head{
+    padding:14px 18px; display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+    font-weight:700;
+  }
+  .accordion-head .badge{
+    background:var(--mint-soft); color:var(--mint); font-size:0.72rem; padding:3px 9px; border-radius:6px;
+    margin-right:10px; font-weight:700;
+  }
+  .accordion-body{
+    max-height:0; overflow:hidden; transition:max-height .25s ease; padding:0 18px;
+  }
+  .accordion-item.open .accordion-body{ max-height:400px; padding:0 18px 16px; }
+  .accordion-body p{ margin:6px 0; color:var(--ink-soft); line-height:1.55; }
+  .accordion-body .ex{ background:var(--mint-soft); border-radius:8px; padding:10px 12px; font-size:0.92rem; margin-top:8px;}
+  .chevron{ transition:transform .2s ease; }
+  .accordion-item.open .chevron{ transform:rotate(180deg); }
+
+  /* ---------- CHATBOX ---------- */
+  .chat-window{
+    background:#fff; border:2px solid var(--ink); border-radius:14px;
+    max-width:640px; margin:16px auto 0; height:420px; overflow-y:auto;
+    padding:18px; display:flex; flex-direction:column; gap:10px;
+    box-shadow:var(--card-shadow);
+  }
+  .msg{ max-width:78%; padding:10px 14px; border-radius:14px; font-size:0.95rem; line-height:1.45; }
+  .msg .vi-sub{ display:block; font-size:0.78rem; opacity:0.75; margin-top:3px; }
+  .msg.bot{ align-self:flex-start; background:var(--mint-soft); border-bottom-left-radius:4px; }
+  .msg.user{ align-self:flex-end; background:var(--ink); color:#fff; border-bottom-right-radius:4px; }
+  .msg.system{ align-self:center; background:var(--highlight); font-size:0.82rem; font-weight:700; border-radius:8px; }
+  .chat-chips{
+    max-width:640px; margin:12px auto 0; display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+  }
+  .chip{
+    background:#fff; border:1.5px solid var(--mint); color:var(--mint); font-weight:600;
+    padding:8px 14px; border-radius:20px; cursor:pointer; font-size:0.88rem;
+  }
+  .chip:hover{ background:var(--mint); color:#fff; }
+  .chat-input-row{
+    max-width:640px; margin:12px auto 0; display:flex; gap:8px;
+  }
+  .chat-input-row input{
+    flex:1; padding:11px 14px; border-radius:9px; border:1.5px solid rgba(32,40,61,0.2); font-family:'Inter',sans-serif; font-size:0.95rem;
+  }
+
+  footer{ text-align:center; color:var(--ink-soft); font-size:0.78rem; margin-top:40px; }
+
+  @media (max-width:600px){
+    .wrap{ padding:20px 16px 40px 40px; }
+    body::before{ left:26px; }
+    .brand h1{ font-size:2rem; }
+    .card-stage{ height:320px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <h1>Sổ Tay <span>Học Anh Ngữ</span></h1>
+      <p>Từ vựng · Trắc nghiệm · Ngữ pháp — luyện mỗi ngày, giỏi mỗi ngày.</p>
+    </div>
+    <div class="stats">
+      <div class="stat-pill"><b id="statCards">0</b><span>Thẻ đã học</span></div>
+      <div class="stat-pill"><b id="statQuiz">0%</b><span>Điểm quiz</span></div>
+      <div class="stat-pill"><b id="statStreak">0</b><span>Chuỗi đúng</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="flash">🗂️ Flashcard</button>
+    <button class="tab-btn" data-tab="list">📖 Danh sách từ</button>
+    <button class="tab-btn" data-tab="quiz">✏️ Trắc nghiệm</button>
+    <button class="tab-btn" data-tab="grammar">📐 Ngữ pháp</button>
+    <button class="tab-btn" data-tab="chat">💬 Giao tiếp</button>
+  </nav>
+
+  <!-- FLASHCARDS -->
+  <section class="panel active" id="panel-flash">
+    <div class="flash-controls">
+      <select id="categorySelect"></select>
+      <select id="levelSelect"></select>
+      <button class="btn ghost" id="shuffleBtn">🔀 Xáo trộn</button>
+      <button class="btn ghost" id="resetProgressBtn">↺ Học lại từ đầu</button>
+    </div>
+
+    <div class="card-stage">
+      <div class="flashcard" id="flashcard">
+        <div class="face front">
+          <span class="tag-chip" id="cardTag">Travel</span>
+          <p class="word-main" id="cardWord">airport</p>
+          <p class="ipa" id="cardIpa">/ˈeər.pɔːrt/</p>
+          <button class="speak-btn" id="speakBtn" title="Nghe phát âm">🔊</button>
+          <p class="hint">Nhấn vào thẻ để xem nghĩa</p>
+        </div>
+        <div class="face back">
+          <p class="meaning-vi" id="cardMeaning">sân bay</p>
+          <p class="example" id="cardExample">"We arrived at the airport two hours early."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-track"><div class="progress-fill" id="cardProgressFill"></div></div>
+
+    <div class="card-nav" style="margin-top:14px;">
+      <button class="btn" id="prevCardBtn">← Trước</button>
+      <span class="hint" id="cardCounter">1 / 8</span>
+      <button class="btn primary" id="nextCardBtn">Tiếp →</button>
+    </div>
+  </section>
+
+  <!-- WORD LIST -->
+  <section class="panel" id="panel-list">
+    <input class="search-bar" id="searchInput" type="text" placeholder="🔍 Tìm từ vựng hoặc nghĩa tiếng Việt...">
+    <select id="listLevelSelect" style="margin-left:8px;"></select>
+    <div class="hint" id="wordCount" style="margin-top:8px;"></div>    <div class="word-grid" id="wordGrid"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="panel-quiz">
+    <div id="quizArea"></div>
+  </section>
+
+  <!-- GRAMMAR -->
+  <section class="panel" id="panel-grammar">
+    <div id="grammarList"></div>
+  </section>
+
+  <!-- CHATBOX -->
+  <section class="panel" id="panel-chat">
+    <div class="flash-controls">
+      <select id="scenarioSelect"></select>
+      <button class="btn ghost" id="restartScenarioBtn">↺ Bắt đầu lại hội thoại</button>
+    </div>
+    <div class="chat-window" id="chatWindow"></div>
+    <div class="chat-chips" id="chatChips"></div>
+    <form class="chat-input-row" id="chatForm">
+      <input type="text" id="chatFreeInput" placeholder="Hoặc tự gõ câu trả lời của bạn bằng tiếng Anh...">
+      <button type="submit" class="btn primary">Gửi</button>
+    </form>
+  </section>
+
+  <footer>Làm bằng ❤️ để tự học — mở file này bằng trình duyệt bất kỳ, không cần cài đặt gì thêm.<br>Tiến trình học được lưu tự động trên trình duyệt của bạn (localStorage), không cần đăng nhập hay kết nối server.</footer>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+const VOCAB = [
+  // Travel
+  {w:"airport", ipa:"/ˈeər.pɔːrt/", vi:"sân bay", ex:"We arrived at the airport two hours early.", cat:"Travel", level:"Cơ bản"},
+  {w:"passport", ipa:"/ˈpæs.pɔːrt/", vi:"hộ chiếu", ex:"Don't forget to bring your passport.", cat:"Travel", level:"Cơ bản"},
+  {w:"luggage", ipa:"/ˈlʌɡ.ɪdʒ/", vi:"hành lý", ex:"My luggage was lost during the flight.", cat:"Travel", level:"Cơ bản"},
+  {w:"reservation", ipa:"/ˌrez.ərˈveɪ.ʃən/", vi:"việc đặt chỗ", ex:"I made a reservation at the hotel.", cat:"Travel", level:"Cơ bản"},
+  {w:"itinerary", ipa:"/aɪˈtɪn.ər.er.i/", vi:"lịch trình", ex:"Our itinerary includes three cities.", cat:"Travel", level:"Cơ bản"},
+  {w:"souvenir", ipa:"/ˌsuː.vənˈɪər/", vi:"quà lưu niệm", ex:"She bought a souvenir for her friend.", cat:"Travel", level:"Cơ bản"},
+  {w:"destination", ipa:"/ˌdes.tɪˈneɪ.ʃən/", vi:"điểm đến", ex:"Paris is a popular travel destination.", cat:"Travel", level:"Cơ bản"},
+  {w:"journey", ipa:"/ˈdʒɜː.ni/", vi:"chuyến đi", ex:"It was a long journey home.", cat:"Travel", level:"Cơ bản"},
+
+  // Family
+  {w:"parent", ipa:"/ˈpeə.rənt/", vi:"cha/mẹ", ex:"Both of my parents are teachers.", cat:"Family", level:"Cơ bản"},
+  {w:"sibling", ipa:"/ˈsɪb.lɪŋ/", vi:"anh chị em ruột", ex:"I have two siblings, a brother and a sister.", cat:"Family", level:"Cơ bản"},
+  {w:"spouse", ipa:"/spaʊs/", vi:"vợ/chồng", ex:"He introduced his spouse to the guests.", cat:"Family", level:"Cơ bản"},
+  {w:"relative", ipa:"/ˈrel.ə.tɪv/", vi:"người họ hàng", ex:"We invited all our relatives to the wedding.", cat:"Family", level:"Cơ bản"},
+  {w:"ancestor", ipa:"/ˈæn.ses.tər/", vi:"tổ tiên", ex:"Her ancestors came from Vietnam.", cat:"Family", level:"Cơ bản"},
+  {w:"nephew", ipa:"/ˈnef.juː/", vi:"cháu trai", ex:"My nephew just turned five.", cat:"Family", level:"Cơ bản"},
+  {w:"niece", ipa:"/niːs/", vi:"cháu gái", ex:"I bought a gift for my niece.", cat:"Family", level:"Cơ bản"},
+  {w:"in-law", ipa:"/ɪn lɔː/", vi:"người thân bên vợ/chồng", ex:"My in-laws are visiting this weekend.", cat:"Family", level:"Cơ bản"},
+
+  // Food
+  {w:"appetizer", ipa:"/ˈæp.ɪ.taɪ.zər/", vi:"món khai vị", ex:"We ordered spring rolls as an appetizer.", cat:"Food", level:"Cơ bản"},
+  {w:"ingredient", ipa:"/ɪnˈɡriː.di.ənt/", vi:"nguyên liệu", ex:"Fresh ingredients make the dish tastier.", cat:"Food", level:"Cơ bản"},
+  {w:"recipe", ipa:"/ˈres.ɪ.pi/", vi:"công thức nấu ăn", ex:"She shared her grandmother's recipe.", cat:"Food", level:"Cơ bản"},
+  {w:"flavor", ipa:"/ˈfleɪ.vər/", vi:"hương vị", ex:"This soup has a rich flavor.", cat:"Food", level:"Cơ bản"},
+  {w:"nutritious", ipa:"/njuːˈtrɪʃ.əs/", vi:"bổ dưỡng", ex:"Vegetables are nutritious and healthy.", cat:"Food", level:"Cơ bản"},
+  {w:"delicious", ipa:"/dɪˈlɪʃ.əs/", vi:"ngon", ex:"This cake tastes delicious.", cat:"Food", level:"Cơ bản"},
+  {w:"beverage", ipa:"/ˈbev.ər.ɪdʒ/", vi:"đồ uống", ex:"The menu offers many kinds of beverages.", cat:"Food", level:"Cơ bản"},
+  {w:"dessert", ipa:"/dɪˈzɜːt/", vi:"món tráng miệng", ex:"We had ice cream for dessert.", cat:"Food", level:"Cơ bản"},
+
+  // Work
+  {w:"colleague", ipa:"/ˈkɒl.iːɡ/", vi:"đồng nghiệp", ex:"I had lunch with a colleague.", cat:"Work", level:"Trung cấp"},
+  {w:"deadline", ipa:"/ˈded.laɪn/", vi:"hạn chót", ex:"The deadline for this project is Friday.", cat:"Work", level:"Trung cấp"},
+  {w:"salary", ipa:"/ˈsæl.ər.i/", vi:"lương", ex:"She received a salary increase.", cat:"Work", level:"Trung cấp"},
+  {w:"promotion", ipa:"/prəˈməʊ.ʃən/", vi:"thăng chức", ex:"He got a promotion last month.", cat:"Work", level:"Trung cấp"},
+  {w:"resign", ipa:"/rɪˈzaɪn/", vi:"từ chức", ex:"She decided to resign from her job.", cat:"Work", level:"Trung cấp"},
+  {w:"negotiate", ipa:"/nɪˈɡəʊ.ʃi.eɪt/", vi:"đàm phán", ex:"They negotiated a better contract.", cat:"Work", level:"Trung cấp"},
+  {w:"interview", ipa:"/ˈɪn.tə.vjuː/", vi:"phỏng vấn", ex:"I have a job interview tomorrow.", cat:"Work", level:"Trung cấp"},
+  {w:"resume", ipa:"/ˈrez.ʊ.meɪ/", vi:"sơ yếu lý lịch", ex:"Please send your resume by email.", cat:"Work", level:"Trung cấp"},
+
+  // Technology
+  {w:"software", ipa:"/ˈsɒft.weər/", vi:"phần mềm", ex:"We need to update the software.", cat:"Technology", level:"Trung cấp"},
+  {w:"device", ipa:"/dɪˈvaɪs/", vi:"thiết bị", ex:"This device connects to Wi-Fi automatically.", cat:"Technology", level:"Trung cấp"},
+  {w:"upload", ipa:"/ʌpˈləʊd/", vi:"tải lên", ex:"Please upload your documents here.", cat:"Technology", level:"Trung cấp"},
+  {w:"download", ipa:"/ˈdaʊn.ləʊd/", vi:"tải xuống", ex:"You can download the app for free.", cat:"Technology", level:"Trung cấp"},
+  {w:"network", ipa:"/ˈnet.wɜːk/", vi:"mạng lưới", ex:"The office has a fast network.", cat:"Technology", level:"Trung cấp"},
+  {w:"password", ipa:"/ˈpɑːs.wɜːd/", vi:"mật khẩu", ex:"Never share your password with anyone.", cat:"Technology", level:"Trung cấp"},
+  {w:"application", ipa:"/ˌæp.lɪˈkeɪ.ʃən/", vi:"ứng dụng", ex:"This application helps you learn English.", cat:"Technology", level:"Trung cấp"},
+  {w:"storage", ipa:"/ˈstɔː.rɪdʒ/", vi:"bộ nhớ / kho lưu trữ", ex:"My phone is out of storage.", cat:"Technology", level:"Trung cấp"},
+
+  // Emotions
+  {w:"anxious", ipa:"/ˈæŋk.ʃəs/", vi:"lo lắng", ex:"She felt anxious before the exam.", cat:"Emotions", level:"Trung cấp"},
+  {w:"delighted", ipa:"/dɪˈlaɪ.tɪd/", vi:"vui sướng", ex:"He was delighted with the surprise gift.", cat:"Emotions", level:"Trung cấp"},
+  {w:"frustrated", ipa:"/frʌsˈtreɪ.tɪd/", vi:"bực bội", ex:"I felt frustrated when the plan failed.", cat:"Emotions", level:"Trung cấp"},
+  {w:"nostalgic", ipa:"/nɒsˈtæl.dʒɪk/", vi:"hoài niệm", ex:"This song makes me feel nostalgic.", cat:"Emotions", level:"Trung cấp"},
+  {w:"confident", ipa:"/ˈkɒn.fɪ.dənt/", vi:"tự tin", ex:"She spoke with great confidence.", cat:"Emotions", level:"Trung cấp"},
+  {w:"jealous", ipa:"/ˈdʒel.əs/", vi:"ghen tị", ex:"He was jealous of his friend's success.", cat:"Emotions", level:"Trung cấp"},
+  {w:"grateful", ipa:"/ˈɡreɪt.fəl/", vi:"biết ơn", ex:"I am grateful for your help.", cat:"Emotions", level:"Trung cấp"},
+  {w:"overwhelmed", ipa:"/ˌəʊ.vəˈwelmd/", vi:"quá tải, choáng ngợp", ex:"She felt overwhelmed with homework.", cat:"Emotions", level:"Trung cấp"},
+
+  // Nature
+  {w:"environment", ipa:"/ɪnˈvaɪ.rən.mənt/", vi:"môi trường", ex:"We must protect the environment.", cat:"Nature", level:"Nâng cao"},
+  {w:"ecosystem", ipa:"/ˈiː.kəʊˌsɪs.təm/", vi:"hệ sinh thái", ex:"The coral reef is a fragile ecosystem.", cat:"Nature", level:"Nâng cao"},
+  {w:"drought", ipa:"/draʊt/", vi:"hạn hán", ex:"The region suffered a long drought.", cat:"Nature", level:"Nâng cao"},
+  {w:"wildlife", ipa:"/ˈwaɪld.laɪf/", vi:"động vật hoang dã", ex:"The park protects local wildlife.", cat:"Nature", level:"Nâng cao"},
+  {w:"pollution", ipa:"/pəˈluː.ʃən/", vi:"ô nhiễm", ex:"Air pollution is a serious problem.", cat:"Nature", level:"Nâng cao"},
+  {w:"sustainable", ipa:"/səˈsteɪ.nə.bəl/", vi:"bền vững", ex:"We need more sustainable energy sources.", cat:"Nature", level:"Nâng cao"},
+  {w:"renewable", ipa:"/rɪˈnjuː.ə.bəl/", vi:"tái tạo được", ex:"Solar power is a renewable resource.", cat:"Nature", level:"Nâng cao"},
+  {w:"climate", ipa:"/ˈklaɪ.mət/", vi:"khí hậu", ex:"Climate change affects the whole planet.", cat:"Nature", level:"Nâng cao"},
+
+  // Education
+  {w:"curriculum", ipa:"/kəˈrɪk.jə.ləm/", vi:"chương trình học", ex:"The school updated its curriculum.", cat:"Education", level:"Nâng cao"},
+  {w:"scholarship", ipa:"/ˈskɒl.ə.ʃɪp/", vi:"học bổng", ex:"She received a full scholarship.", cat:"Education", level:"Nâng cao"},
+  {w:"lecture", ipa:"/ˈlek.tʃər/", vi:"bài giảng", ex:"The professor gave an interesting lecture.", cat:"Education", level:"Nâng cao"},
+  {w:"assignment", ipa:"/əˈsaɪn.mənt/", vi:"bài tập được giao", ex:"I need to finish my assignment tonight.", cat:"Education", level:"Nâng cao"},
+  {w:"semester", ipa:"/sɪˈmes.tər/", vi:"học kỳ", ex:"This semester has five subjects.", cat:"Education", level:"Nâng cao"},
+  {w:"graduate", ipa:"/ˈɡrædʒ.u.eɪt/", vi:"tốt nghiệp", ex:"He will graduate next year.", cat:"Education", level:"Nâng cao"},
+  {w:"tuition", ipa:"/tjuˈɪʃ.ən/", vi:"học phí", ex:"Tuition fees increased this year.", cat:"Education", level:"Nâng cao"},
+  {w:"literacy", ipa:"/ˈlɪt.ər.ə.si/", vi:"khả năng đọc viết", ex:"The program improves literacy rates.", cat:"Education", level:"Nâng cao"},
+
+  // Shopping
+  {w:"receipt", ipa:"/rɪˈsiːt/", vi:"hóa đơn", ex:"Keep the receipt in case you need a refund.", cat:"Shopping", level:"Cơ bản"},
+  {w:"discount", ipa:"/ˈdɪs.kaʊnt/", vi:"giảm giá", ex:"The store offers a 20% discount today.", cat:"Shopping", level:"Cơ bản"},
+  {w:"refund", ipa:"/ˈriː.fʌnd/", vi:"hoàn tiền", ex:"I asked for a refund on the broken item.", cat:"Shopping", level:"Cơ bản"},
+  {w:"checkout", ipa:"/ˈtʃek.aʊt/", vi:"quầy thanh toán", ex:"There is a long line at the checkout.", cat:"Shopping", level:"Cơ bản"},
+  {w:"bargain", ipa:"/ˈbɑː.ɡɪn/", vi:"món hời / mặc cả", ex:"She tried to bargain for a lower price.", cat:"Shopping", level:"Cơ bản"},
+  {w:"customer", ipa:"/ˈkʌs.tə.mər/", vi:"khách hàng", ex:"The store values every customer.", cat:"Shopping", level:"Cơ bản"},
+  {w:"cashier", ipa:"/kæʃˈɪər/", vi:"thu ngân", ex:"The cashier gave me the wrong change.", cat:"Shopping", level:"Cơ bản"},
+  {w:"warranty", ipa:"/ˈwɒr.ən.ti/", vi:"bảo hành", ex:"This laptop has a two-year warranty.", cat:"Shopping", level:"Cơ bản"},
+
+  // Health
+  {w:"symptom", ipa:"/ˈsɪmp.təm/", vi:"triệu chứng", ex:"Fever is a common symptom of the flu.", cat:"Health", level:"Cơ bản"},
+  {w:"prescription", ipa:"/prɪˈskrɪp.ʃən/", vi:"đơn thuốc", ex:"The doctor wrote a prescription for antibiotics.", cat:"Health", level:"Cơ bản"},
+  {w:"appointment", ipa:"/əˈpɔɪnt.mənt/", vi:"cuộc hẹn", ex:"I have a dentist appointment tomorrow.", cat:"Health", level:"Cơ bản"},
+  {w:"recover", ipa:"/rɪˈkʌv.ər/", vi:"hồi phục", ex:"She is recovering well after surgery.", cat:"Health", level:"Cơ bản"},
+  {w:"injury", ipa:"/ˈɪn.dʒər.i/", vi:"chấn thương", ex:"He suffered a minor injury while running.", cat:"Health", level:"Cơ bản"},
+  {w:"exhausted", ipa:"/ɪɡˈzɔː.stɪd/", vi:"kiệt sức", ex:"I felt exhausted after the long shift.", cat:"Health", level:"Cơ bản"},
+  {w:"nutrition", ipa:"/njuːˈtrɪʃ.ən/", vi:"dinh dưỡng", ex:"Good nutrition helps you stay healthy.", cat:"Health", level:"Cơ bản"},
+  {w:"vaccine", ipa:"/ˈvæk.siːn/", vi:"vắc-xin", ex:"Children receive several vaccines each year.", cat:"Health", level:"Cơ bản"},
+
+  // Weather
+  {w:"humid", ipa:"/ˈhjuː.mɪd/", vi:"ẩm ướt", ex:"Summers here are hot and humid.", cat:"Weather", level:"Cơ bản"},
+  {w:"forecast", ipa:"/ˈfɔː.kɑːst/", vi:"dự báo thời tiết", ex:"The forecast predicts rain tomorrow.", cat:"Weather", level:"Cơ bản"},
+  {w:"thunderstorm", ipa:"/ˈθʌn.də.stɔːm/", vi:"giông bão", ex:"A thunderstorm knocked out the power.", cat:"Weather", level:"Cơ bản"},
+  {w:"breeze", ipa:"/briːz/", vi:"gió nhẹ", ex:"A cool breeze came from the sea.", cat:"Weather", level:"Cơ bản"},
+  {w:"temperature", ipa:"/ˈtem.prə.tʃər/", vi:"nhiệt độ", ex:"The temperature dropped overnight.", cat:"Weather", level:"Cơ bản"},
+  {w:"flood", ipa:"/flʌd/", vi:"lũ lụt", ex:"Heavy rain caused flooding in the city.", cat:"Weather", level:"Cơ bản"},
+  {w:"foggy", ipa:"/ˈfɒɡ.i/", vi:"có sương mù", ex:"Drive carefully, it's foggy this morning.", cat:"Weather", level:"Cơ bản"},
+  {w:"freezing", ipa:"/ˈfriː.zɪŋ/", vi:"lạnh cóng", ex:"It's freezing outside; wear a coat.", cat:"Weather", level:"Cơ bản"},
+
+  // Sports
+  {w:"opponent", ipa:"/əˈpəʊ.nənt/", vi:"đối thủ", ex:"Our team faced a strong opponent.", cat:"Sports", level:"Trung cấp"},
+  {w:"referee", ipa:"/ˌref.ərˈiː/", vi:"trọng tài", ex:"The referee blew the whistle for a foul.", cat:"Sports", level:"Trung cấp"},
+  {w:"championship", ipa:"/ˈtʃæm.pi.ən.ʃɪp/", vi:"giải vô địch", ex:"They won the national championship.", cat:"Sports", level:"Trung cấp"},
+  {w:"stadium", ipa:"/ˈsteɪ.di.əm/", vi:"sân vận động", ex:"The stadium was full of fans.", cat:"Sports", level:"Trung cấp"},
+  {w:"coach", ipa:"/kəʊtʃ/", vi:"huấn luyện viên", ex:"The coach praised the team's effort.", cat:"Sports", level:"Trung cấp"},
+  {w:"score", ipa:"/skɔːr/", vi:"ghi điểm / tỉ số", ex:"He scored the winning goal.", cat:"Sports", level:"Trung cấp"},
+  {w:"exercise", ipa:"/ˈek.sə.saɪz/", vi:"tập thể dục", ex:"Regular exercise keeps you fit.", cat:"Sports", level:"Trung cấp"},
+  {w:"endurance", ipa:"/ɪnˈdjʊə.rəns/", vi:"sức bền", ex:"Marathon running requires great endurance.", cat:"Sports", level:"Trung cấp"},
+
+  // Housing
+  {w:"apartment", ipa:"/əˈpɑːt.mənt/", vi:"căn hộ", ex:"They rented a small apartment downtown.", cat:"Housing", level:"Cơ bản"},
+  {w:"landlord", ipa:"/ˈlænd.lɔːd/", vi:"chủ nhà", ex:"The landlord fixed the leaking roof.", cat:"Housing", level:"Cơ bản"},
+  {w:"furniture", ipa:"/ˈfɜː.nɪ.tʃər/", vi:"đồ nội thất", ex:"We bought new furniture for the living room.", cat:"Housing", level:"Cơ bản"},
+  {w:"neighborhood", ipa:"/ˈneɪ.bə.hʊd/", vi:"khu phố", ex:"It's a quiet, friendly neighborhood.", cat:"Housing", level:"Cơ bản"},
+  {w:"mortgage", ipa:"/ˈmɔː.ɡɪdʒ/", vi:"khoản vay thế chấp mua nhà", ex:"They are paying off their mortgage.", cat:"Housing", level:"Cơ bản"},
+  {w:"utility", ipa:"/juːˈtɪl.ə.ti/", vi:"tiện ích (điện, nước...)", ex:"Utility bills increased this winter.", cat:"Housing", level:"Cơ bản"},
+  {w:"renovate", ipa:"/ˈren.ə.veɪt/", vi:"cải tạo, sửa chữa", ex:"They renovated the old kitchen.", cat:"Housing", level:"Cơ bản"},
+  {w:"tenant", ipa:"/ˈten.ənt/", vi:"người thuê nhà", ex:"The tenant signed a one-year lease.", cat:"Housing", level:"Cơ bản"},
+
+  // Transportation
+  {w:"commute", ipa:"/kəˈmjuːt/", vi:"đi lại (đi làm hàng ngày)", ex:"Her commute takes about 40 minutes.", cat:"Transportation", level:"Cơ bản"},
+  {w:"traffic jam", ipa:"/ˈtræf.ɪk dʒæm/", vi:"kẹt xe", ex:"We were stuck in a traffic jam for an hour.", cat:"Transportation", level:"Cơ bản"},
+  {w:"fare", ipa:"/feər/", vi:"giá vé", ex:"The bus fare increased this year.", cat:"Transportation", level:"Cơ bản"},
+  {w:"platform", ipa:"/ˈplæt.fɔːm/", vi:"sân ga", ex:"The train departs from platform 3.", cat:"Transportation", level:"Cơ bản"},
+  {w:"license", ipa:"/ˈlaɪ.səns/", vi:"bằng lái", ex:"He just got his driving license.", cat:"Transportation", level:"Cơ bản"},
+  {w:"pedestrian", ipa:"/pəˈdes.tri.ən/", vi:"người đi bộ", ex:"Pedestrians must use the crosswalk.", cat:"Transportation", level:"Cơ bản"},
+  {w:"vehicle", ipa:"/ˈviː.ə.kəl/", vi:"phương tiện", ex:"Electric vehicles are becoming popular.", cat:"Transportation", level:"Cơ bản"},
+  {w:"delay", ipa:"/dɪˈleɪ/", vi:"sự trì hoãn", ex:"The flight had a two-hour delay.", cat:"Transportation", level:"Cơ bản"},
+
+  // Money & Banking
+  {w:"budget", ipa:"/ˈbʌdʒ.ɪt/", vi:"ngân sách", ex:"We need to stick to our budget.", cat:"Money", level:"Trung cấp"},
+  {w:"withdraw", ipa:"/wɪðˈdrɔː/", vi:"rút tiền", ex:"I need to withdraw some cash.", cat:"Money", level:"Trung cấp"},
+  {w:"deposit", ipa:"/dɪˈpɒz.ɪt/", vi:"gửi tiền / tiền đặt cọc", ex:"She made a deposit at the bank.", cat:"Money", level:"Trung cấp"},
+  {w:"loan", ipa:"/ləʊn/", vi:"khoản vay", ex:"He took out a loan to buy a car.", cat:"Money", level:"Trung cấp"},
+  {w:"invest", ipa:"/ɪnˈvest/", vi:"đầu tư", ex:"They invest in the stock market.", cat:"Money", level:"Trung cấp"},
+  {w:"debt", ipa:"/det/", vi:"nợ", ex:"She paid off all her debt.", cat:"Money", level:"Trung cấp"},
+  {w:"currency", ipa:"/ˈkʌr.ən.si/", vi:"tiền tệ", ex:"You should exchange currency before you travel.", cat:"Money", level:"Trung cấp"},
+  {w:"expense", ipa:"/ɪkˈspens/", vi:"chi phí", ex:"Rent is our biggest monthly expense.", cat:"Money", level:"Trung cấp"},
+
+  // Clothing
+  {w:"outfit", ipa:"/ˈaʊt.fɪt/", vi:"trang phục", ex:"She wore a nice outfit to the party.", cat:"Clothing", level:"Cơ bản"},
+  {w:"fabric", ipa:"/ˈfæb.rɪk/", vi:"vải", ex:"This shirt is made of soft fabric.", cat:"Clothing", level:"Cơ bản"},
+  {w:"fitting room", ipa:"/ˈfɪt.ɪŋ ruːm/", vi:"phòng thử đồ", ex:"You can try it on in the fitting room.", cat:"Clothing", level:"Cơ bản"},
+  {w:"tailor", ipa:"/ˈteɪ.lər/", vi:"thợ may", ex:"The tailor adjusted the length of the trousers.", cat:"Clothing", level:"Cơ bản"},
+  {w:"accessory", ipa:"/əkˈses.ər.i/", vi:"phụ kiện", ex:"She added a scarf as an accessory.", cat:"Clothing", level:"Cơ bản"},
+  {w:"fashionable", ipa:"/ˈfæʃ.ən.ə.bəl/", vi:"thời trang, hợp mốt", ex:"He always dresses fashionably.", cat:"Clothing", level:"Cơ bản"},
+  {w:"size", ipa:"/saɪz/", vi:"kích cỡ", ex:"Do you have this in a smaller size?", cat:"Clothing", level:"Cơ bản"},
+  {w:"casual", ipa:"/ˈkæʒ.u.əl/", vi:"giản dị, thường ngày", ex:"The dress code is casual on Fridays.", cat:"Clothing", level:"Cơ bản"},
+
+  // Hobbies
+  {w:"leisure", ipa:"/ˈleʒ.ər/", vi:"giải trí, thời gian rảnh", ex:"Reading is her favorite leisure activity.", cat:"Hobbies", level:"Trung cấp"},
+  {w:"collect", ipa:"/kəˈlekt/", vi:"sưu tầm", ex:"He collects vintage stamps.", cat:"Hobbies", level:"Trung cấp"},
+  {w:"sketch", ipa:"/sketʃ/", vi:"phác thảo, vẽ nháp", ex:"She sketched the mountain view.", cat:"Hobbies", level:"Trung cấp"},
+  {w:"gardening", ipa:"/ˈɡɑː.dən.ɪŋ/", vi:"làm vườn", ex:"Gardening helps him relax on weekends.", cat:"Hobbies", level:"Trung cấp"},
+  {w:"knit", ipa:"/nɪt/", vi:"đan len", ex:"My grandmother taught me how to knit.", cat:"Hobbies", level:"Trung cấp"},
+  {w:"photography", ipa:"/fəˈtɒɡ.rə.fi/", vi:"nhiếp ảnh", ex:"Photography is a great way to capture memories.", cat:"Hobbies", level:"Trung cấp"},
+  {w:"puzzle", ipa:"/ˈpʌz.əl/", vi:"trò chơi ghép hình / câu đố", ex:"We finished a 1000-piece puzzle together.", cat:"Hobbies", level:"Trung cấp"},
+  {w:"instrument", ipa:"/ˈɪn.strə.mənt/", vi:"nhạc cụ", ex:"She plays a musical instrument every day.", cat:"Hobbies", level:"Trung cấp"},
+
+  // Communication
+  {w:"conversation", ipa:"/ˌkɒn.vəˈseɪ.ʃən/", vi:"cuộc trò chuyện", ex:"We had a long conversation about travel.", cat:"Communication", level:"Trung cấp"},
+  {w:"apologize", ipa:"/əˈpɒl.ə.dʒaɪz/", vi:"xin lỗi", ex:"He apologized for being late.", cat:"Communication", level:"Trung cấp"},
+  {w:"suggest", ipa:"/səˈdʒest/", vi:"đề nghị, gợi ý", ex:"I suggest we leave earlier.", cat:"Communication", level:"Trung cấp"},
+  {w:"argument", ipa:"/ˈɑː.ɡjə.mənt/", vi:"cuộc tranh cãi", ex:"They had an argument about money.", cat:"Communication", level:"Trung cấp"},
+  {w:"compliment", ipa:"/ˈkɒm.plɪ.mənt/", vi:"lời khen", ex:"She gave me a nice compliment on my work.", cat:"Communication", level:"Trung cấp"},
+  {w:"interrupt", ipa:"/ˌɪn.təˈrʌpt/", vi:"ngắt lời", ex:"Please don't interrupt while I'm speaking.", cat:"Communication", level:"Trung cấp"},
+  {w:"clarify", ipa:"/ˈklær.ɪ.faɪ/", vi:"làm rõ", ex:"Could you clarify what you mean?", cat:"Communication", level:"Trung cấp"},
+  {w:"greet", ipa:"/ɡriːt/", vi:"chào hỏi", ex:"He greeted us warmly at the door.", cat:"Communication", level:"Trung cấp"},
+
+  // Personality
+  {w:"honest", ipa:"/ˈɒn.ɪst/", vi:"trung thực", ex:"She is always honest with her friends.", cat:"Personality", level:"Trung cấp"},
+  {w:"generous", ipa:"/ˈdʒen.ər.əs/", vi:"hào phóng", ex:"He is generous with his time and money.", cat:"Personality", level:"Trung cấp"},
+  {w:"stubborn", ipa:"/ˈstʌb.ən/", vi:"cứng đầu", ex:"My brother is too stubborn to admit mistakes.", cat:"Personality", level:"Trung cấp"},
+  {w:"reliable", ipa:"/rɪˈlaɪ.ə.bəl/", vi:"đáng tin cậy", ex:"She is a reliable colleague.", cat:"Personality", level:"Trung cấp"},
+  {w:"outgoing", ipa:"/ˈaʊt.ɡəʊ.ɪŋ/", vi:"cởi mở, hướng ngoại", ex:"He is outgoing and makes friends easily.", cat:"Personality", level:"Trung cấp"},
+  {w:"modest", ipa:"/ˈmɒd.ɪst/", vi:"khiêm tốn", ex:"Despite her success, she remains modest.", cat:"Personality", level:"Trung cấp"},
+  {w:"ambitious", ipa:"/æmˈbɪʃ.əs/", vi:"đầy tham vọng", ex:"He is ambitious about his career.", cat:"Personality", level:"Trung cấp"},
+  {w:"patient", ipa:"/ˈpeɪ.ʃənt/", vi:"kiên nhẫn", ex:"Good teachers are patient with students.", cat:"Personality", level:"Trung cấp"},
+
+  // ===== CƠ BẢN: Everyday Objects =====
+  {w:"wallet", ipa:"/ˈwɒl.ɪt/", vi:"ví tiền", ex:"He keeps his cards in his wallet.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"umbrella", ipa:"/ʌmˈbrel.ə/", vi:"ô, dù", ex:"Take an umbrella, it might rain.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"mirror", ipa:"/ˈmɪr.ər/", vi:"gương", ex:"She looked at herself in the mirror.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"blanket", ipa:"/ˈblæŋ.kɪt/", vi:"chăn", ex:"He pulled the blanket over his shoulders.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"pillow", ipa:"/ˈpɪl.əʊ/", vi:"gối", ex:"I need a softer pillow.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"candle", ipa:"/ˈkæn.dəl/", vi:"nến", ex:"She lit a candle on the table.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"broom", ipa:"/bruːm/", vi:"chổi", ex:"He swept the floor with a broom.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"bucket", ipa:"/ˈbʌk.ɪt/", vi:"cái xô", ex:"Fill the bucket with water.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"scissors", ipa:"/ˈsɪz.əz/", vi:"cái kéo", ex:"Use the scissors to cut the paper.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"calendar", ipa:"/ˈkæl.ɪn.dər/", vi:"lịch", ex:"Mark the date on the calendar.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"envelope", ipa:"/ˈen.və.ləʊp/", vi:"phong bì", ex:"She sealed the letter in an envelope.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"battery", ipa:"/ˈbæt.ər.i/", vi:"pin", ex:"The remote needs a new battery.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"lamp", ipa:"/læmp/", vi:"đèn bàn", ex:"Turn on the lamp, it's dark.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"mattress", ipa:"/ˈmæt.rəs/", vi:"nệm", ex:"We bought a new mattress for the bed.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"towel", ipa:"/taʊəl/", vi:"khăn tắm", ex:"Hang the towel on the hook.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"key", ipa:"/kiː/", vi:"chìa khóa", ex:"I lost my house key.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"lock", ipa:"/lɒk/", vi:"ổ khóa", ex:"Make sure to check the lock.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"ladder", ipa:"/ˈlæd.ər/", vi:"cái thang", ex:"He climbed the ladder to fix the roof.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"hanger", ipa:"/ˈhæŋ.ər/", vi:"móc áo", ex:"Put your coat on the hanger.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"tray", ipa:"/treɪ/", vi:"cái khay", ex:"She carried the cups on a tray.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"bin", ipa:"/bɪn/", vi:"thùng rác", ex:"Throw the trash in the bin.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"container", ipa:"/kənˈteɪ.nər/", vi:"hộp đựng", ex:"Store the leftovers in a container.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"charger", ipa:"/ˈtʃɑː.dʒər/", vi:"bộ sạc", ex:"Don't forget your phone charger.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"notebook", ipa:"/ˈnəʊt.bʊk/", vi:"sổ tay", ex:"She writes ideas in her notebook.", cat:"Everyday Objects", level:"Cơ bản"},
+  {w:"curtain", ipa:"/ˈkɜː.tən/", vi:"rèm cửa", ex:"Close the curtains, please.", cat:"Everyday Objects", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Daily Actions =====
+  {w:"sweep", ipa:"/swiːp/", vi:"quét", ex:"He swept the leaves off the porch.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"wipe", ipa:"/waɪp/", vi:"lau", ex:"She wiped the table after dinner.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"fold", ipa:"/fəʊld/", vi:"gấp", ex:"Please fold the laundry.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"iron", ipa:"/ˈaɪən/", vi:"ủi (đồ)", ex:"I need to iron my shirt.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"boil", ipa:"/bɔɪl/", vi:"luộc, đun sôi", ex:"Boil the water before adding the pasta.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"fry", ipa:"/fraɪ/", vi:"chiên", ex:"She fried the eggs for breakfast.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"chop", ipa:"/tʃɒp/", vi:"thái, chặt", ex:"Chop the vegetables into small pieces.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"stir", ipa:"/stɜːr/", vi:"khuấy", ex:"Stir the soup so it doesn't stick.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"pour", ipa:"/pɔːr/", vi:"rót, đổ", ex:"He poured the milk into a glass.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"tidy", ipa:"/ˈtaɪ.di/", vi:"dọn dẹp", ex:"Let's tidy up the room before guests arrive.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"water", ipa:"/ˈwɔː.tər/", vi:"tưới nước", ex:"She waters the plants every morning.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"feed", ipa:"/fiːd/", vi:"cho ăn", ex:"Don't forget to feed the cat.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"unlock", ipa:"/ʌnˈlɒk/", vi:"mở khóa", ex:"He unlocked the door with his key.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"charge", ipa:"/tʃɑːdʒ/", vi:"sạc (điện)", ex:"I need to charge my phone.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"plug in", ipa:"/plʌɡ ɪn/", vi:"cắm điện", ex:"Plug in the laptop before it dies.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"borrow", ipa:"/ˈbɒr.əʊ/", vi:"mượn", ex:"Can I borrow your pen?", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"lend", ipa:"/lend/", vi:"cho mượn", ex:"She lent me her umbrella.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"deliver", ipa:"/dɪˈlɪv.ər/", vi:"giao hàng", ex:"The company delivers packages daily.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"repair", ipa:"/rɪˈpeər/", vi:"sửa chữa", ex:"He repaired the broken chair.", cat:"Daily Actions", level:"Cơ bản"},
+  {w:"arrange", ipa:"/əˈreɪndʒ/", vi:"sắp xếp", ex:"She arranged the flowers in a vase.", cat:"Daily Actions", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Descriptive Adjectives =====
+  {w:"loud", ipa:"/laʊd/", vi:"ồn ào, to tiếng", ex:"The music was too loud.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"quiet", ipa:"/ˈkwaɪ.ət/", vi:"yên tĩnh", ex:"It's quiet in the library.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"bright", ipa:"/braɪt/", vi:"sáng, tươi sáng", ex:"She wore a bright yellow dress.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"dark", ipa:"/dɑːk/", vi:"tối", ex:"The room was too dark to read.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"heavy", ipa:"/ˈhev.i/", vi:"nặng", ex:"This bag is very heavy.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"light", ipa:"/laɪt/", vi:"nhẹ", ex:"Her suitcase was surprisingly light.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"soft", ipa:"/sɒft/", vi:"mềm", ex:"The blanket feels soft.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"hard", ipa:"/hɑːd/", vi:"cứng, khó", ex:"The bread has gone hard.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"smooth", ipa:"/smuːð/", vi:"mịn, trơn tru", ex:"The road was smooth and easy to drive on.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"rough", ipa:"/rʌf/", vi:"gồ ghề, thô ráp", ex:"The surface felt rough.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"narrow", ipa:"/ˈnær.əʊ/", vi:"hẹp", ex:"The street is too narrow for two cars.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"wide", ipa:"/waɪd/", vi:"rộng", ex:"They live on a wide street.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"shallow", ipa:"/ˈʃæl.əʊ/", vi:"nông, cạn", ex:"The lake is shallow near the shore.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"deep", ipa:"/diːp/", vi:"sâu", ex:"Be careful, the water is deep here.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"crowded", ipa:"/ˈkraʊ.dɪd/", vi:"đông đúc", ex:"The train was crowded during rush hour.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"empty", ipa:"/ˈemp.ti/", vi:"trống rỗng", ex:"The bottle is empty.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"ancient", ipa:"/ˈeɪn.ʃənt/", vi:"cổ xưa", ex:"They visited an ancient temple.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"modern", ipa:"/ˈmɒd.ən/", vi:"hiện đại", ex:"The city has many modern buildings.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"similar", ipa:"/ˈsɪm.ɪ.lər/", vi:"tương tự", ex:"Her dress is similar to mine.", cat:"Adjectives", level:"Cơ bản"},
+  {w:"different", ipa:"/ˈdɪf.ər.ənt/", vi:"khác biệt", ex:"Every culture is different.", cat:"Adjectives", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Body Parts =====
+  {w:"head", ipa:"/hed/", vi:"đầu", ex:"She nodded her head in agreement.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"shoulder", ipa:"/ˈʃəʊl.dər/", vi:"vai", ex:"He carried the bag on his shoulder.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"elbow", ipa:"/ˈel.bəʊ/", vi:"khuỷu tay", ex:"She hurt her elbow while falling.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"wrist", ipa:"/rɪst/", vi:"cổ tay", ex:"He wears a watch on his wrist.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"chest", ipa:"/tʃest/", vi:"ngực", ex:"He felt a pain in his chest.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"stomach", ipa:"/ˈstʌm.ək/", vi:"dạ dày, bụng", ex:"My stomach hurts after eating too much.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"waist", ipa:"/weɪst/", vi:"eo", ex:"She wrapped a belt around her waist.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"hip", ipa:"/hɪp/", vi:"hông", ex:"He put his hands on his hips.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"knee", ipa:"/niː/", vi:"đầu gối", ex:"He fell and hurt his knee.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"ankle", ipa:"/ˈæŋ.kəl/", vi:"mắt cá chân", ex:"She twisted her ankle while running.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"heel", ipa:"/hiːl/", vi:"gót chân", ex:"These shoes hurt my heels.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"throat", ipa:"/θrəʊt/", vi:"cổ họng", ex:"I have a sore throat.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"forehead", ipa:"/ˈfɒr.hed/", vi:"trán", ex:"He wiped sweat from his forehead.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"eyebrow", ipa:"/ˈaɪ.braʊ/", vi:"lông mày", ex:"She raised an eyebrow in surprise.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"eyelash", ipa:"/ˈaɪ.læʃ/", vi:"lông mi", ex:"She has long eyelashes.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"cheek", ipa:"/tʃiːk/", vi:"má", ex:"The baby has rosy cheeks.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"chin", ipa:"/tʃɪn/", vi:"cằm", ex:"He rested his chin on his hand.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"jaw", ipa:"/dʒɔː/", vi:"hàm", ex:"She clenched her jaw in anger.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"lung", ipa:"/lʌŋ/", vi:"phổi", ex:"Smoking damages your lungs.", cat:"Body Parts", level:"Cơ bản"},
+  {w:"spine", ipa:"/spaɪn/", vi:"cột sống", ex:"Sit straight to protect your spine.", cat:"Body Parts", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Colors & Shapes =====
+  {w:"maroon", ipa:"/məˈruːn/", vi:"màu hạt dẻ, đỏ nâu", ex:"She wore a maroon coat.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"turquoise", ipa:"/ˈtɜː.kwɔɪz/", vi:"xanh ngọc lam", ex:"The sea was a beautiful turquoise color.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"beige", ipa:"/beɪʒ/", vi:"màu be", ex:"He painted the wall beige.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"lavender", ipa:"/ˈlæv.ən.dər/", vi:"tím oải hương", ex:"Her dress was a soft lavender color.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"crimson", ipa:"/ˈkrɪm.zən/", vi:"đỏ thẫm", ex:"The leaves turned crimson in autumn.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"circle", ipa:"/ˈsɜː.kəl/", vi:"hình tròn", ex:"Draw a circle on the paper.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"square", ipa:"/skweər/", vi:"hình vuông", ex:"The table is a perfect square.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"triangle", ipa:"/ˈtraɪ.æŋ.ɡəl/", vi:"hình tam giác", ex:"A triangle has three sides.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"rectangle", ipa:"/ˈrek.tæŋ.ɡəl/", vi:"hình chữ nhật", ex:"The door is shaped like a rectangle.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"oval", ipa:"/ˈəʊ.vəl/", vi:"hình bầu dục", ex:"The mirror is oval.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"diamond", ipa:"/ˈdaɪ.mənd/", vi:"hình thoi", ex:"The kite is shaped like a diamond.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"cube", ipa:"/kjuːb/", vi:"khối lập phương", ex:"The dice is a small cube.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"sphere", ipa:"/sfɪər/", vi:"hình cầu", ex:"The Earth is roughly a sphere.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"cylinder", ipa:"/ˈsɪl.ɪn.dər/", vi:"hình trụ", ex:"The can is shaped like a cylinder.", cat:"Colors & Shapes", level:"Cơ bản"},
+  {w:"cone", ipa:"/kəʊn/", vi:"hình nón", ex:"The ice cream cone melted quickly.", cat:"Colors & Shapes", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Numbers & Time =====
+  {w:"dozen", ipa:"/ˈdʌz.ən/", vi:"một tá (12)", ex:"She bought a dozen eggs.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"decade", ipa:"/ˈdek.eɪd/", vi:"thập kỷ", ex:"They have been friends for a decade.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"century", ipa:"/ˈsen.tʃər.i/", vi:"thế kỷ", ex:"The building was built in the 19th century.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"moment", ipa:"/ˈməʊ.mənt/", vi:"khoảnh khắc", ex:"Wait a moment, please.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"instant", ipa:"/ˈɪn.stənt/", vi:"tức thì, khoảnh khắc", ex:"He recognized her in an instant.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"anniversary", ipa:"/ˌæn.ɪˈvɜː.sər.i/", vi:"ngày kỷ niệm", ex:"Today is their wedding anniversary.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"midnight", ipa:"/ˈmɪd.naɪt/", vi:"nửa đêm", ex:"The party ended at midnight.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"noon", ipa:"/nuːn/", vi:"giữa trưa", ex:"We'll meet at noon.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"dawn", ipa:"/dɔːn/", vi:"bình minh", ex:"They woke up at dawn to catch the bus.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"dusk", ipa:"/dʌsk/", vi:"hoàng hôn, chạng vạng", ex:"The streetlights turn on at dusk.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"fortnight", ipa:"/ˈfɔːt.naɪt/", vi:"hai tuần", ex:"I'll see you in a fortnight.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"quarter", ipa:"/ˈkwɔː.tər/", vi:"một phần tư", ex:"It's a quarter past six.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"previous", ipa:"/ˈpriː.vi.əs/", vi:"trước đó", ex:"The previous owner sold the house last year.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"upcoming", ipa:"/ˈʌpˌkʌm.ɪŋ/", vi:"sắp tới", ex:"We're excited about the upcoming event.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"punctual", ipa:"/ˈpʌŋk.tʃu.əl/", vi:"đúng giờ", ex:"He is always punctual for meetings.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"overdue", ipa:"/ˌəʊ.vəˈdjuː/", vi:"quá hạn", ex:"This library book is overdue.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"frequently", ipa:"/ˈfriː.kwənt.li/", vi:"thường xuyên", ex:"She frequently travels for work.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"occasionally", ipa:"/əˈkeɪ.ʒən.əl.i/", vi:"thỉnh thoảng", ex:"We occasionally eat out on weekends.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"eventually", ipa:"/ɪˈven.tʃu.ə.li/", vi:"cuối cùng", ex:"Eventually, they found the right solution.", cat:"Numbers & Time", level:"Cơ bản"},
+  {w:"meanwhile", ipa:"/ˈmiːn.waɪl/", vi:"trong khi đó", ex:"Meanwhile, the soup was boiling on the stove.", cat:"Numbers & Time", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: School =====
+  {w:"classroom", ipa:"/ˈklɑːs.ruːm/", vi:"phòng học", ex:"The classroom was full of students.", cat:"School", level:"Cơ bản"},
+  {w:"blackboard", ipa:"/ˈblæk.bɔːd/", vi:"bảng đen", ex:"The teacher wrote on the blackboard.", cat:"School", level:"Cơ bản"},
+  {w:"chalk", ipa:"/tʃɔːk/", vi:"phấn", ex:"She picked up a piece of chalk.", cat:"School", level:"Cơ bản"},
+  {w:"eraser", ipa:"/ɪˈreɪ.zər/", vi:"cục tẩy", ex:"Can I borrow your eraser?", cat:"School", level:"Cơ bản"},
+  {w:"textbook", ipa:"/ˈtekst.bʊk/", vi:"sách giáo khoa", ex:"Open your textbook to page ten.", cat:"School", level:"Cơ bản"},
+  {w:"homework", ipa:"/ˈhəʊm.wɜːk/", vi:"bài tập về nhà", ex:"I finished my homework early.", cat:"School", level:"Cơ bản"},
+  {w:"timetable", ipa:"/ˈtaɪmˌteɪ.bəl/", vi:"thời khóa biểu", ex:"Check the timetable for your next class.", cat:"School", level:"Cơ bản"},
+  {w:"principal", ipa:"/ˈprɪn.sɪ.pəl/", vi:"hiệu trưởng", ex:"The principal gave a speech at the assembly.", cat:"School", level:"Cơ bản"},
+  {w:"attendance", ipa:"/əˈten.dəns/", vi:"sự có mặt, điểm danh", ex:"The teacher checks attendance every morning.", cat:"School", level:"Cơ bản"},
+  {w:"grade", ipa:"/ɡreɪd/", vi:"điểm số, khối lớp", ex:"She got a good grade on her test.", cat:"School", level:"Cơ bản"},
+  {w:"exam", ipa:"/ɪɡˈzæm/", vi:"kỳ thi", ex:"The final exam is next week.", cat:"School", level:"Cơ bản"},
+  {w:"quiz", ipa:"/kwɪz/", vi:"bài kiểm tra ngắn", ex:"We have a pop quiz today.", cat:"School", level:"Cơ bản"},
+  {w:"subject", ipa:"/ˈsʌb.dʒɪkt/", vi:"môn học", ex:"Math is her favorite subject.", cat:"School", level:"Cơ bản"},
+  {w:"recess", ipa:"/rɪˈses/", vi:"giờ ra chơi", ex:"The kids play outside during recess.", cat:"School", level:"Cơ bản"},
+  {w:"uniform", ipa:"/ˈjuː.nɪ.fɔːm/", vi:"đồng phục", ex:"Students must wear a uniform.", cat:"School", level:"Cơ bản"},
+  {w:"locker", ipa:"/ˈlɒk.ər/", vi:"tủ đựng đồ", ex:"He keeps his books in his locker.", cat:"School", level:"Cơ bản"},
+  {w:"playground", ipa:"/ˈpleɪ.ɡraʊnd/", vi:"sân chơi", ex:"The children ran to the playground.", cat:"School", level:"Cơ bản"},
+  {w:"tutor", ipa:"/ˈtjuː.tər/", vi:"gia sư", ex:"She hired a tutor for math.", cat:"School", level:"Cơ bản"},
+  {w:"classmate", ipa:"/ˈklɑːs.meɪt/", vi:"bạn cùng lớp", ex:"He studies with his classmates.", cat:"School", level:"Cơ bản"},
+  {w:"diploma", ipa:"/dɪˈpləʊ.mə/", vi:"bằng tốt nghiệp", ex:"She received her diploma at the ceremony.", cat:"School", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Animals & Plants =====
+  {w:"mammal", ipa:"/ˈmæm.əl/", vi:"động vật có vú", ex:"A whale is a mammal.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"insect", ipa:"/ˈɪn.sekt/", vi:"côn trùng", ex:"A butterfly is an insect.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"reptile", ipa:"/ˈrep.taɪl/", vi:"loài bò sát", ex:"Snakes are reptiles.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"amphibian", ipa:"/æmˈfɪb.i.ən/", vi:"động vật lưỡng cư", ex:"Frogs are amphibians.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"predator", ipa:"/ˈpred.ə.tər/", vi:"động vật săn mồi", ex:"Lions are natural predators.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"prey", ipa:"/preɪ/", vi:"con mồi", ex:"The eagle caught its prey.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"nest", ipa:"/nest/", vi:"tổ (chim)", ex:"The bird built a nest in the tree.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"feather", ipa:"/ˈfeð.ər/", vi:"lông vũ", ex:"Peacocks have colorful feathers.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"fur", ipa:"/fɜːr/", vi:"lông (thú)", ex:"The cat has soft fur.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"paw", ipa:"/pɔː/", vi:"bàn chân (thú)", ex:"The dog hurt its paw.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"claw", ipa:"/klɔː/", vi:"móng vuốt", ex:"The cat scratched with its claws.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"branch", ipa:"/brɑːntʃ/", vi:"cành cây", ex:"A bird perched on the branch.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"root", ipa:"/ruːt/", vi:"rễ cây", ex:"The tree's roots run deep.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"seed", ipa:"/siːd/", vi:"hạt giống", ex:"She planted a seed in the garden.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"blossom", ipa:"/ˈblɒs.əm/", vi:"hoa nở", ex:"Cherry trees blossom in spring.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"harvest", ipa:"/ˈhɑː.vɪst/", vi:"thu hoạch", ex:"Farmers harvest rice in autumn.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"forest", ipa:"/ˈfɒr.ɪst/", vi:"khu rừng", ex:"They hiked through the forest.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"jungle", ipa:"/ˈdʒʌŋ.ɡəl/", vi:"rừng rậm", ex:"Tigers live in the jungle.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"species", ipa:"/ˈspiː.ʃiːz/", vi:"loài", ex:"This is a rare species of bird.", cat:"Animals & Plants", level:"Cơ bản"},
+  {w:"habitat", ipa:"/ˈhæb.ɪ.tæt/", vi:"môi trường sống", ex:"Pollution destroys natural habitats.", cat:"Animals & Plants", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Directions & Places =====
+  {w:"corner", ipa:"/ˈkɔː.nər/", vi:"góc phố, góc", ex:"The store is on the corner.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"crossroads", ipa:"/ˈkrɒs.rəʊdz/", vi:"ngã tư", ex:"Turn left at the crossroads.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"roundabout", ipa:"/ˈraʊnd.ə.baʊt/", vi:"vòng xuyến", ex:"Take the second exit at the roundabout.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"alley", ipa:"/ˈæl.i/", vi:"ngõ hẻm", ex:"They walked down a narrow alley.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"avenue", ipa:"/ˈæv.ə.njuː/", vi:"đại lộ", ex:"The shop is on Fifth Avenue.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"boulevard", ipa:"/ˈbuː.lə.vɑːd/", vi:"đại lộ rộng", ex:"They strolled along the boulevard.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"downtown", ipa:"/ˌdaʊnˈtaʊn/", vi:"trung tâm thành phố", ex:"We're going downtown for dinner.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"suburb", ipa:"/ˈsʌb.ɜːb/", vi:"ngoại ô", ex:"They live in a quiet suburb.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"landmark", ipa:"/ˈlænd.mɑːk/", vi:"địa danh nổi tiếng", ex:"The tower is a famous landmark.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"signpost", ipa:"/ˈsaɪn.pəʊst/", vi:"biển chỉ đường", ex:"Follow the signpost to the museum.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"opposite", ipa:"/ˈɒp.ə.zɪt/", vi:"đối diện", ex:"The bank is opposite the park.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"nearby", ipa:"/ˌnɪəˈbaɪ/", vi:"gần đó", ex:"There's a cafe nearby.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"beyond", ipa:"/biˈjɒnd/", vi:"ở bên kia, xa hơn", ex:"The village lies beyond the hill.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"alongside", ipa:"/əˈlɒŋ.saɪd/", vi:"dọc theo, bên cạnh", ex:"The path runs alongside the river.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"across", ipa:"/əˈkrɒs/", vi:"băng qua", ex:"Walk across the bridge.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"through", ipa:"/θruː/", vi:"xuyên qua", ex:"The road goes through the forest.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"path", ipa:"/pɑːθ/", vi:"con đường mòn", ex:"They followed the path to the lake.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"trail", ipa:"/treɪl/", vi:"đường mòn", ex:"The hiking trail was steep.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"entrance", ipa:"/ˈen.trəns/", vi:"lối vào", ex:"Meet me at the main entrance.", cat:"Directions & Places", level:"Cơ bản"},
+  {w:"exit", ipa:"/ˈek.sɪt/", vi:"lối ra", ex:"The emergency exit is over there.", cat:"Directions & Places", level:"Cơ bản"},
+
+  // ===== TRUNG CẤP: Business & Economy =====
+  {w:"entrepreneur", ipa:"/ˌɒn.trə.prəˈnɜːr/", vi:"doanh nhân khởi nghiệp", ex:"She became a successful entrepreneur.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"revenue", ipa:"/ˈrev.ə.njuː/", vi:"doanh thu", ex:"The company's revenue increased this year.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"profit", ipa:"/ˈprɒf.ɪt/", vi:"lợi nhuận", ex:"They made a huge profit last quarter.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"loss", ipa:"/lɒs/", vi:"khoản lỗ", ex:"The business suffered a big loss.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"investment", ipa:"/ɪnˈvest.mənt/", vi:"khoản đầu tư", ex:"Real estate is a popular investment.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"shareholder", ipa:"/ˈʃeəˌhəʊl.dər/", vi:"cổ đông", ex:"Shareholders voted on the new policy.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"merger", ipa:"/ˈmɜː.dʒər/", vi:"sự sáp nhập", ex:"The merger created a larger company.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"acquisition", ipa:"/ˌæk.wɪˈzɪʃ.ən/", vi:"sự mua lại", ex:"The acquisition cost millions of dollars.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"supply", ipa:"/səˈplaɪ/", vi:"nguồn cung", ex:"The supply of oil affects prices.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"demand", ipa:"/dɪˈmɑːnd/", vi:"nhu cầu", ex:"Demand for the product grew quickly.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"inflation", ipa:"/ɪnˈfleɪ.ʃən/", vi:"lạm phát", ex:"Inflation raised the cost of living.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"recession", ipa:"/rɪˈseʃ.ən/", vi:"suy thoái kinh tế", ex:"The country entered a recession.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"monopoly", ipa:"/məˈnɒp.əl.i/", vi:"sự độc quyền", ex:"The firm has a monopoly on the market.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"competitor", ipa:"/kəmˈpet.ɪ.tər/", vi:"đối thủ cạnh tranh", ex:"Our main competitor lowered its prices.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"strategy", ipa:"/ˈstræt.ə.dʒi/", vi:"chiến lược", ex:"They developed a new marketing strategy.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"market", ipa:"/ˈmɑː.kɪt/", vi:"thị trường", ex:"The company entered a new market.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"brand", ipa:"/brænd/", vi:"thương hiệu", ex:"This is a well-known brand.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"consumer", ipa:"/kənˈsjuː.mər/", vi:"người tiêu dùng", ex:"Consumers want better quality products.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"wholesale", ipa:"/ˈhəʊl.seɪl/", vi:"bán buôn", ex:"They buy goods at wholesale prices.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"retail", ipa:"/ˈriː.teɪl/", vi:"bán lẻ", ex:"She works in retail management.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"outsource", ipa:"/ˈaʊt.sɔːs/", vi:"thuê ngoài", ex:"The company outsourced its customer service.", cat:"Business & Economy", level:"Trung cấp"},
+  {w:"headquarters", ipa:"/ˌhedˈkwɔː.təz/", vi:"trụ sở chính", ex:"Their headquarters is located in New York.", cat:"Business & Economy", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Science =====
+  {w:"hypothesis", ipa:"/haɪˈpɒθ.ə.sɪs/", vi:"giả thuyết", ex:"The scientist tested her hypothesis.", cat:"Science", level:"Trung cấp"},
+  {w:"experiment", ipa:"/ɪkˈsper.ɪ.mənt/", vi:"thí nghiệm", ex:"They conducted a chemistry experiment.", cat:"Science", level:"Trung cấp"},
+  {w:"laboratory", ipa:"/ləˈbɒr.ə.tər.i/", vi:"phòng thí nghiệm", ex:"The samples were tested in the laboratory.", cat:"Science", level:"Trung cấp"},
+  {w:"molecule", ipa:"/ˈmɒl.ɪ.kjuːl/", vi:"phân tử", ex:"Water molecules are made of hydrogen and oxygen.", cat:"Science", level:"Trung cấp"},
+  {w:"atom", ipa:"/ˈæt.əm/", vi:"nguyên tử", ex:"Everything is made up of atoms.", cat:"Science", level:"Trung cấp"},
+  {w:"gravity", ipa:"/ˈɡræv.ə.ti/", vi:"trọng lực", ex:"Gravity pulls objects toward the earth.", cat:"Science", level:"Trung cấp"},
+  {w:"evolution", ipa:"/ˌiː.vəˈluː.ʃən/", vi:"sự tiến hóa", ex:"Darwin proposed the theory of evolution.", cat:"Science", level:"Trung cấp"},
+  {w:"genetics", ipa:"/dʒəˈnet.ɪks/", vi:"di truyền học", ex:"Genetics explains why we look like our parents.", cat:"Science", level:"Trung cấp"},
+  {w:"organism", ipa:"/ˈɔː.ɡən.ɪ.zəm/", vi:"sinh vật", ex:"Bacteria are tiny organisms.", cat:"Science", level:"Trung cấp"},
+  {w:"bacteria", ipa:"/bækˈtɪə.ri.ə/", vi:"vi khuẩn", ex:"Some bacteria are helpful to the body.", cat:"Science", level:"Trung cấp"},
+  {w:"virus", ipa:"/ˈvaɪə.rəs/", vi:"vi rút", ex:"The virus spread quickly among the population.", cat:"Science", level:"Trung cấp"},
+  {w:"chemical", ipa:"/ˈkem.ɪ.kəl/", vi:"hóa chất", ex:"Handle these chemicals with care.", cat:"Science", level:"Trung cấp"},
+  {w:"reaction", ipa:"/riˈæk.ʃən/", vi:"phản ứng", ex:"The reaction produced heat and gas.", cat:"Science", level:"Trung cấp"},
+  {w:"element", ipa:"/ˈel.ɪ.mənt/", vi:"nguyên tố", ex:"Oxygen is a chemical element.", cat:"Science", level:"Trung cấp"},
+  {w:"particle", ipa:"/ˈpɑː.tɪ.kəl/", vi:"hạt (vật chất)", ex:"Dust particles floated in the air.", cat:"Science", level:"Trung cấp"},
+  {w:"energy", ipa:"/ˈen.ə.dʒi/", vi:"năng lượng", ex:"Solar panels convert sunlight into energy.", cat:"Science", level:"Trung cấp"},
+  {w:"force", ipa:"/fɔːs/", vi:"lực", ex:"Friction is a type of force.", cat:"Science", level:"Trung cấp"},
+  {w:"theory", ipa:"/ˈθɪə.ri/", vi:"học thuyết, lý thuyết", ex:"Scientists developed a new theory.", cat:"Science", level:"Trung cấp"},
+  {w:"observation", ipa:"/ˌɒb.zəˈveɪ.ʃən/", vi:"sự quan sát", ex:"Careful observation led to the discovery.", cat:"Science", level:"Trung cấp"},
+  {w:"data", ipa:"/ˈdeɪ.tə/", vi:"dữ liệu", ex:"The data supports the hypothesis.", cat:"Science", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Society & Culture =====
+  {w:"tradition", ipa:"/trəˈdɪʃ.ən/", vi:"truyền thống", ex:"It's a tradition to eat rice cakes at Tet.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"custom", ipa:"/ˈkʌs.təm/", vi:"phong tục", ex:"Every country has its own customs.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"ceremony", ipa:"/ˈser.ɪ.mə.ni/", vi:"buổi lễ", ex:"They held a wedding ceremony by the beach.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"festival", ipa:"/ˈfes.tɪ.vəl/", vi:"lễ hội", ex:"The lantern festival attracts many tourists.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"heritage", ipa:"/ˈher.ɪ.tɪdʒ/", vi:"di sản", ex:"The old town is a UNESCO heritage site.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"generation", ipa:"/ˌdʒen.əˈreɪ.ʃən/", vi:"thế hệ", ex:"Three generations live under one roof.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"community", ipa:"/kəˈmjuː.nə.ti/", vi:"cộng đồng", ex:"The community organized a charity event.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"diversity", ipa:"/daɪˈvɜː.sə.ti/", vi:"sự đa dạng", ex:"The city is known for its cultural diversity.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"immigrant", ipa:"/ˈɪm.ɪ.ɡrənt/", vi:"người nhập cư", ex:"Many immigrants contribute to the local economy.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"citizenship", ipa:"/ˈsɪt.ɪ.zən.ʃɪp/", vi:"quyền công dân", ex:"He applied for citizenship last year.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"minority", ipa:"/maɪˈnɒr.ə.ti/", vi:"nhóm thiểu số", ex:"The policy protects minority rights.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"equality", ipa:"/iˈkwɒl.ə.ti/", vi:"sự bình đẳng", ex:"They fought for gender equality.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"identity", ipa:"/aɪˈden.tə.ti/", vi:"bản sắc, danh tính", ex:"Language is part of cultural identity.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"ritual", ipa:"/ˈrɪtʃ.u.əl/", vi:"nghi lễ", ex:"The tea ceremony is an ancient ritual.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"folklore", ipa:"/ˈfəʊk.lɔːr/", vi:"văn hóa dân gian", ex:"The story comes from local folklore.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"ethnicity", ipa:"/eθˈnɪs.ə.ti/", vi:"dân tộc, sắc tộc", ex:"The survey asked about ethnicity.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"urbanization", ipa:"/ˌɜː.bən.aɪˈzeɪ.ʃən/", vi:"quá trình đô thị hóa", ex:"Urbanization has changed the landscape.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"population", ipa:"/ˌpɒp.jəˈleɪ.ʃən/", vi:"dân số", ex:"The population of the city keeps growing.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"demographic", ipa:"/ˌdem.əˈɡræf.ɪk/", vi:"(thuộc) nhân khẩu học", ex:"The demographic of the area is mostly young families.", cat:"Society & Culture", level:"Trung cấp"},
+  {w:"integration", ipa:"/ˌɪn.tɪˈɡreɪ.ʃən/", vi:"sự hòa nhập", ex:"The program supports the integration of refugees.", cat:"Society & Culture", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Media & News =====
+  {w:"headline", ipa:"/ˈhed.laɪn/", vi:"tiêu đề tin tức", ex:"The headline caught everyone's attention.", cat:"Media & News", level:"Trung cấp"},
+  {w:"journalist", ipa:"/ˈdʒɜː.nə.lɪst/", vi:"nhà báo", ex:"The journalist interviewed the mayor.", cat:"Media & News", level:"Trung cấp"},
+  {w:"broadcast", ipa:"/ˈbrɔːd.kɑːst/", vi:"phát sóng", ex:"The match was broadcast live.", cat:"Media & News", level:"Trung cấp"},
+  {w:"editor", ipa:"/ˈed.ɪ.tər/", vi:"biên tập viên", ex:"The editor reviewed the article.", cat:"Media & News", level:"Trung cấp"},
+  {w:"publish", ipa:"/ˈpʌb.lɪʃ/", vi:"xuất bản, đăng tải", ex:"The newspaper published the story today.", cat:"Media & News", level:"Trung cấp"},
+  {w:"censorship", ipa:"/ˈsen.sə.ʃɪp/", vi:"sự kiểm duyệt", ex:"The film faced strict censorship.", cat:"Media & News", level:"Trung cấp"},
+  {w:"propaganda", ipa:"/ˌprɒp.əˈɡæn.də/", vi:"tuyên truyền", ex:"The poster was clearly propaganda.", cat:"Media & News", level:"Trung cấp"},
+  {w:"subscriber", ipa:"/səbˈskraɪ.bər/", vi:"người đăng ký theo dõi", ex:"The channel has millions of subscribers.", cat:"Media & News", level:"Trung cấp"},
+  {w:"tabloid", ipa:"/ˈtæb.lɔɪd/", vi:"báo lá cải", ex:"The tabloid published an exaggerated story.", cat:"Media & News", level:"Trung cấp"},
+  {w:"coverage", ipa:"/ˈkʌv.ər.ɪdʒ/", vi:"sự đưa tin", ex:"The election received wide media coverage.", cat:"Media & News", level:"Trung cấp"},
+  {w:"correspondent", ipa:"/ˌkɒr.ɪˈspɒn.dənt/", vi:"phóng viên thường trú", ex:"Our correspondent reported live from the scene.", cat:"Media & News", level:"Trung cấp"},
+  {w:"anchor", ipa:"/ˈæŋ.kər/", vi:"người dẫn chương trình tin tức", ex:"The news anchor read the headlines.", cat:"Media & News", level:"Trung cấp"},
+  {w:"column", ipa:"/ˈkɒl.əm/", vi:"chuyên mục (báo)", ex:"She writes a weekly column.", cat:"Media & News", level:"Trung cấp"},
+  {w:"article", ipa:"/ˈɑː.tɪ.kəl/", vi:"bài báo", ex:"I read an interesting article today.", cat:"Media & News", level:"Trung cấp"},
+  {w:"editorial", ipa:"/ˌed.ɪˈtɔː.ri.əl/", vi:"bài xã luận", ex:"The editorial criticized the new policy.", cat:"Media & News", level:"Trung cấp"},
+  {w:"viral", ipa:"/ˈvaɪə.rəl/", vi:"lan truyền trên mạng", ex:"The video went viral overnight.", cat:"Media & News", level:"Trung cấp"},
+  {w:"footage", ipa:"/ˈfʊt.ɪdʒ/", vi:"đoạn phim tư liệu", ex:"Security footage showed the incident.", cat:"Media & News", level:"Trung cấp"},
+  {w:"audience", ipa:"/ˈɔː.di.əns/", vi:"khán giả", ex:"The audience applauded loudly.", cat:"Media & News", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Law =====
+  {w:"lawsuit", ipa:"/ˈlɔː.suːt/", vi:"vụ kiện", ex:"She filed a lawsuit against the company.", cat:"Law", level:"Trung cấp"},
+  {w:"verdict", ipa:"/ˈvɜː.dɪkt/", vi:"phán quyết", ex:"The jury reached a verdict.", cat:"Law", level:"Trung cấp"},
+  {w:"jury", ipa:"/ˈdʒʊə.ri/", vi:"bồi thẩm đoàn", ex:"The jury found him not guilty.", cat:"Law", level:"Trung cấp"},
+  {w:"witness", ipa:"/ˈwɪt.nəs/", vi:"nhân chứng", ex:"The witness described what she saw.", cat:"Law", level:"Trung cấp"},
+  {w:"evidence", ipa:"/ˈev.ɪ.dəns/", vi:"bằng chứng", ex:"There wasn't enough evidence to convict him.", cat:"Law", level:"Trung cấp"},
+  {w:"testimony", ipa:"/ˈtes.tɪ.mə.ni/", vi:"lời khai", ex:"Her testimony helped solve the case.", cat:"Law", level:"Trung cấp"},
+  {w:"defendant", ipa:"/dɪˈfen.dənt/", vi:"bị cáo", ex:"The defendant pleaded not guilty.", cat:"Law", level:"Trung cấp"},
+  {w:"plaintiff", ipa:"/ˈpleɪn.tɪf/", vi:"nguyên đơn", ex:"The plaintiff demanded compensation.", cat:"Law", level:"Trung cấp"},
+  {w:"attorney", ipa:"/əˈtɜː.ni/", vi:"luật sư", ex:"She hired an attorney for the case.", cat:"Law", level:"Trung cấp"},
+  {w:"sentence", ipa:"/ˈsen.təns/", vi:"bản án", ex:"He received a five-year sentence.", cat:"Law", level:"Trung cấp"},
+  {w:"crime", ipa:"/kraɪm/", vi:"tội phạm", ex:"The crime rate has decreased.", cat:"Law", level:"Trung cấp"},
+  {w:"offense", ipa:"/əˈfens/", vi:"hành vi phạm tội", ex:"It was his first offense.", cat:"Law", level:"Trung cấp"},
+  {w:"legislation", ipa:"/ˌledʒ.ɪˈsleɪ.ʃən/", vi:"luật pháp, lập pháp", ex:"New legislation was passed last month.", cat:"Law", level:"Trung cấp"},
+  {w:"regulation", ipa:"/ˌreɡ.jəˈleɪ.ʃən/", vi:"quy định", ex:"The factory must follow safety regulations.", cat:"Law", level:"Trung cấp"},
+  {w:"violation", ipa:"/ˌvaɪəˈleɪ.ʃən/", vi:"sự vi phạm", ex:"This is a violation of the contract.", cat:"Law", level:"Trung cấp"},
+  {w:"custody", ipa:"/ˈkʌs.tə.di/", vi:"quyền nuôi con, sự giam giữ", ex:"She was granted custody of her children.", cat:"Law", level:"Trung cấp"},
+  {w:"contract", ipa:"/ˈkɒn.trækt/", vi:"hợp đồng", ex:"They signed a business contract.", cat:"Law", level:"Trung cấp"},
+  {w:"clause", ipa:"/klɔːz/", vi:"điều khoản", ex:"Read the clause carefully before signing.", cat:"Law", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Psychology =====
+  {w:"behavior", ipa:"/bɪˈheɪ.vjər/", vi:"hành vi", ex:"The therapist studies human behavior.", cat:"Psychology", level:"Trung cấp"},
+  {w:"cognition", ipa:"/kɒɡˈnɪʃ.ən/", vi:"nhận thức", ex:"Cognition involves thinking and understanding.", cat:"Psychology", level:"Trung cấp"},
+  {w:"perception", ipa:"/pəˈsep.ʃən/", vi:"nhận thức, sự cảm nhận", ex:"Her perception of the event was different.", cat:"Psychology", level:"Trung cấp"},
+  {w:"motivation", ipa:"/ˌməʊ.tɪˈveɪ.ʃən/", vi:"động lực", ex:"Lack of motivation affects performance.", cat:"Psychology", level:"Trung cấp"},
+  {w:"temperament", ipa:"/ˈtem.prə.mənt/", vi:"tính khí", ex:"The baby has a calm temperament.", cat:"Psychology", level:"Trung cấp"},
+  {w:"instinct", ipa:"/ˈɪn.stɪŋkt/", vi:"bản năng", ex:"Animals rely on instinct to survive.", cat:"Psychology", level:"Trung cấp"},
+  {w:"subconscious", ipa:"/sʌbˈkɒn.ʃəs/", vi:"tiềm thức", ex:"Dreams reveal our subconscious thoughts.", cat:"Psychology", level:"Trung cấp"},
+  {w:"empathy", ipa:"/ˈem.pə.θi/", vi:"sự đồng cảm", ex:"A good doctor shows empathy to patients.", cat:"Psychology", level:"Trung cấp"},
+  {w:"anxiety", ipa:"/æŋˈzaɪ.ə.ti/", vi:"sự lo âu", ex:"She suffers from anxiety before exams.", cat:"Psychology", level:"Trung cấp"},
+  {w:"depression", ipa:"/dɪˈpreʃ.ən/", vi:"trầm cảm", ex:"He sought help for his depression.", cat:"Psychology", level:"Trung cấp"},
+  {w:"therapy", ipa:"/ˈθer.ə.pi/", vi:"liệu pháp trị liệu", ex:"She attends therapy every week.", cat:"Psychology", level:"Trung cấp"},
+  {w:"mindset", ipa:"/ˈmaɪnd.set/", vi:"tư duy, lối suy nghĩ", ex:"A growth mindset helps you improve.", cat:"Psychology", level:"Trung cấp"},
+  {w:"self-esteem", ipa:"/ˌself.ɪˈstiːm/", vi:"lòng tự trọng", ex:"Compliments can boost a child's self-esteem.", cat:"Psychology", level:"Trung cấp"},
+  {w:"trauma", ipa:"/ˈtrɔː.mə/", vi:"sang chấn tâm lý", ex:"The accident left him with emotional trauma.", cat:"Psychology", level:"Trung cấp"},
+  {w:"coping", ipa:"/ˈkəʊ.pɪŋ/", vi:"sự đối phó, ứng phó", ex:"Exercise is a healthy coping strategy.", cat:"Psychology", level:"Trung cấp"},
+  {w:"resilience", ipa:"/rɪˈzɪl.i.əns/", vi:"khả năng phục hồi, sự kiên cường", ex:"She showed great resilience after the loss.", cat:"Psychology", level:"Trung cấp"},
+  {w:"awareness", ipa:"/əˈweə.nəs/", vi:"nhận thức, sự nhận biết", ex:"The campaign raises awareness about mental health.", cat:"Psychology", level:"Trung cấp"},
+  {w:"stimulus", ipa:"/ˈstɪm.jə.ləs/", vi:"tác nhân kích thích", ex:"Light is a stimulus that affects mood.", cat:"Psychology", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Politics =====
+  {w:"democracy", ipa:"/dɪˈmɒk.rə.si/", vi:"nền dân chủ", ex:"The country transitioned to democracy.", cat:"Politics", level:"Trung cấp"},
+  {w:"election", ipa:"/ɪˈlek.ʃən/", vi:"cuộc bầu cử", ex:"The presidential election is next month.", cat:"Politics", level:"Trung cấp"},
+  {w:"candidate", ipa:"/ˈkæn.dɪ.dət/", vi:"ứng cử viên", ex:"Three candidates are running for mayor.", cat:"Politics", level:"Trung cấp"},
+  {w:"campaign", ipa:"/kæmˈpeɪn/", vi:"chiến dịch tranh cử", ex:"He launched his election campaign.", cat:"Politics", level:"Trung cấp"},
+  {w:"parliament", ipa:"/ˈpɑː.lə.mənt/", vi:"quốc hội (Anh)", ex:"The bill was passed by parliament.", cat:"Politics", level:"Trung cấp"},
+  {w:"congress", ipa:"/ˈkɒŋ.ɡres/", vi:"quốc hội (Mỹ)", ex:"Congress voted on the new law.", cat:"Politics", level:"Trung cấp"},
+  {w:"senator", ipa:"/ˈsen.ə.tər/", vi:"thượng nghị sĩ", ex:"The senator gave a speech.", cat:"Politics", level:"Trung cấp"},
+  {w:"diplomat", ipa:"/ˈdɪp.lə.mæt/", vi:"nhà ngoại giao", ex:"The diplomat met with foreign officials.", cat:"Politics", level:"Trung cấp"},
+  {w:"embassy", ipa:"/ˈem.bə.si/", vi:"đại sứ quán", ex:"She works at the embassy.", cat:"Politics", level:"Trung cấp"},
+  {w:"sovereignty", ipa:"/ˈsɒv.rən.ti/", vi:"chủ quyền", ex:"The country values its national sovereignty.", cat:"Politics", level:"Trung cấp"},
+  {w:"referendum", ipa:"/ˌref.əˈren.dəm/", vi:"cuộc trưng cầu dân ý", ex:"They held a referendum on the issue.", cat:"Politics", level:"Trung cấp"},
+  {w:"constitution", ipa:"/ˌkɒn.stɪˈtjuː.ʃən/", vi:"hiến pháp", ex:"The constitution protects basic rights.", cat:"Politics", level:"Trung cấp"},
+  {w:"policy", ipa:"/ˈpɒl.ə.si/", vi:"chính sách", ex:"The government introduced a new policy.", cat:"Politics", level:"Trung cấp"},
+  {w:"reform", ipa:"/rɪˈfɔːm/", vi:"cải cách", ex:"The country needs economic reform.", cat:"Politics", level:"Trung cấp"},
+  {w:"coalition", ipa:"/ˌkəʊ.əˈlɪʃ.ən/", vi:"liên minh", ex:"Two parties formed a coalition government.", cat:"Politics", level:"Trung cấp"},
+  {w:"opposition", ipa:"/ˌɒp.əˈzɪʃ.ən/", vi:"phe đối lập", ex:"The opposition criticized the budget.", cat:"Politics", level:"Trung cấp"},
+  {w:"ballot", ipa:"/ˈbæl.ət/", vi:"lá phiếu", ex:"Voters cast their ballots at the polling station.", cat:"Politics", level:"Trung cấp"},
+  {w:"corruption", ipa:"/kəˈrʌp.ʃən/", vi:"tham nhũng", ex:"The government promised to fight corruption.", cat:"Politics", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Arts =====
+  {w:"sculpture", ipa:"/ˈskʌlp.tʃər/", vi:"tác phẩm điêu khắc", ex:"The sculpture stood in the museum.", cat:"Arts", level:"Trung cấp"},
+  {w:"canvas", ipa:"/ˈkæn.vəs/", vi:"vải vẽ tranh", ex:"The artist painted on a large canvas.", cat:"Arts", level:"Trung cấp"},
+  {w:"palette", ipa:"/ˈpæl.ət/", vi:"bảng pha màu", ex:"She mixed colors on her palette.", cat:"Arts", level:"Trung cấp"},
+  {w:"exhibition", ipa:"/ˌek.sɪˈbɪʃ.ən/", vi:"triển lãm", ex:"The gallery held an art exhibition.", cat:"Arts", level:"Trung cấp"},
+  {w:"masterpiece", ipa:"/ˈmɑː.stə.piːs/", vi:"kiệt tác", ex:"The painting is considered a masterpiece.", cat:"Arts", level:"Trung cấp"},
+  {w:"portrait", ipa:"/ˈpɔː.trət/", vi:"bức chân dung", ex:"He painted a portrait of his mother.", cat:"Arts", level:"Trung cấp"},
+  {w:"abstract", ipa:"/ˈæb.strækt/", vi:"trừu tượng", ex:"She prefers abstract art.", cat:"Arts", level:"Trung cấp"},
+  {w:"gallery", ipa:"/ˈɡæl.ər.i/", vi:"phòng trưng bày", ex:"They visited an art gallery downtown.", cat:"Arts", level:"Trung cấp"},
+  {w:"symphony", ipa:"/ˈsɪm.fə.ni/", vi:"bản giao hưởng", ex:"The orchestra performed a famous symphony.", cat:"Arts", level:"Trung cấp"},
+  {w:"orchestra", ipa:"/ˈɔː.kɪ.strə/", vi:"dàn nhạc giao hưởng", ex:"She plays violin in the orchestra.", cat:"Arts", level:"Trung cấp"},
+  {w:"choreography", ipa:"/ˌkɒr.iˈɒɡ.rə.fi/", vi:"biên đạo múa", ex:"The choreography was stunning.", cat:"Arts", level:"Trung cấp"},
+  {w:"playwright", ipa:"/ˈpleɪ.raɪt/", vi:"nhà viết kịch", ex:"Shakespeare is a famous playwright.", cat:"Arts", level:"Trung cấp"},
+  {w:"novelist", ipa:"/ˈnɒv.əl.ɪst/", vi:"tiểu thuyết gia", ex:"She is a bestselling novelist.", cat:"Arts", level:"Trung cấp"},
+  {w:"poetry", ipa:"/ˈpəʊ.ə.tri/", vi:"thơ ca", ex:"He enjoys reading poetry.", cat:"Arts", level:"Trung cấp"},
+  {w:"manuscript", ipa:"/ˈmæn.jə.skrɪpt/", vi:"bản thảo", ex:"The author submitted her manuscript.", cat:"Arts", level:"Trung cấp"},
+  {w:"genre", ipa:"/ˈʒɒn.rə/", vi:"thể loại", ex:"Mystery is her favorite genre.", cat:"Arts", level:"Trung cấp"},
+  {w:"aesthetic", ipa:"/iːsˈθet.ɪk/", vi:"thuộc về thẩm mỹ", ex:"The design has a minimalist aesthetic.", cat:"Arts", level:"Trung cấp"},
+  {w:"critique", ipa:"/krɪˈtiːk/", vi:"bài phê bình, nhận xét", ex:"The teacher gave a critique of her essay.", cat:"Arts", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Workplace Skills =====
+  {w:"teamwork", ipa:"/ˈtiːm.wɜːk/", vi:"làm việc nhóm", ex:"Good teamwork helped them finish the project.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"leadership", ipa:"/ˈliː.də.ʃɪp/", vi:"khả năng lãnh đạo", ex:"She showed strong leadership skills.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"initiative", ipa:"/ɪˈnɪʃ.ə.tɪv/", vi:"sự chủ động", ex:"He took the initiative to solve the problem.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"feedback", ipa:"/ˈfiːd.bæk/", vi:"phản hồi, góp ý", ex:"The manager gave helpful feedback.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"productivity", ipa:"/ˌprɒd.əkˈtɪv.ə.ti/", vi:"năng suất", ex:"The new tool improved productivity.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"efficiency", ipa:"/ɪˈfɪʃ.ən.si/", vi:"hiệu quả", ex:"They increased efficiency by automating tasks.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"delegate", ipa:"/ˈdel.ɪ.ɡeɪt/", vi:"giao việc, ủy thác", ex:"A good manager knows how to delegate tasks.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"collaborate", ipa:"/kəˈlæb.ə.reɪt/", vi:"hợp tác", ex:"The teams collaborated on the new project.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"mentor", ipa:"/ˈmen.tɔːr/", vi:"người cố vấn, người hướng dẫn", ex:"Her mentor guided her career choices.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"onboarding", ipa:"/ˈɒnˌbɔː.dɪŋ/", vi:"quá trình đào tạo hội nhập", ex:"The onboarding process took two weeks.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"appraisal", ipa:"/əˈpreɪ.zəl/", vi:"đánh giá hiệu suất", ex:"She received a positive performance appraisal.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"workload", ipa:"/ˈwɜːk.ləʊd/", vi:"khối lượng công việc", ex:"His workload increased this month.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"multitask", ipa:"/ˈmʌl.ti.tɑːsk/", vi:"làm nhiều việc cùng lúc", ex:"She can multitask efficiently.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"prioritize", ipa:"/praɪˈɒr.ɪ.taɪz/", vi:"ưu tiên", ex:"Learn to prioritize your tasks.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"brainstorm", ipa:"/ˈbreɪn.stɔːm/", vi:"động não, đưa ra ý tưởng", ex:"The team brainstormed new ideas.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"networking", ipa:"/ˈnet.wɜː.kɪŋ/", vi:"kết nối, xây dựng quan hệ", ex:"Networking helped her find a new job.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"punctuality", ipa:"/ˌpʌŋk.tʃuˈæl.ə.ti/", vi:"tính đúng giờ", ex:"Punctuality is valued in this company.", cat:"Workplace Skills", level:"Trung cấp"},
+  {w:"adaptability", ipa:"/əˌdæp.təˈbɪl.ə.ti/", vi:"khả năng thích nghi", ex:"Adaptability is key in a changing workplace.", cat:"Workplace Skills", level:"Trung cấp"},
+
+  // ===== NÂNG CAO: Academic Vocabulary =====
+  {w:"analyze", ipa:"/ˈæn.əl.aɪz/", vi:"phân tích", ex:"Researchers analyzed the survey data.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"synthesize", ipa:"/ˈsɪn.θə.saɪz/", vi:"tổng hợp", ex:"She synthesized information from multiple sources.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"evaluate", ipa:"/ɪˈvæl.ju.eɪt/", vi:"đánh giá", ex:"The committee evaluated each proposal.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"hypothesize", ipa:"/haɪˈpɒθ.ə.saɪz/", vi:"đưa ra giả thuyết", ex:"Scientists hypothesized a new explanation.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"methodology", ipa:"/ˌmeθ.əˈdɒl.ə.dʒi/", vi:"phương pháp luận", ex:"The study's methodology was clearly explained.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"empirical", ipa:"/ɪmˈpɪr.ɪ.kəl/", vi:"mang tính thực nghiệm", ex:"The theory is based on empirical evidence.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"framework", ipa:"/ˈfreɪm.wɜːk/", vi:"khung lý thuyết, khuôn khổ", ex:"The report uses a theoretical framework.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"correlation", ipa:"/ˌkɒr.əˈleɪ.ʃən/", vi:"mối tương quan", ex:"There is a correlation between diet and health.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"variable", ipa:"/ˈveə.ri.ə.bəl/", vi:"biến số", ex:"The experiment controlled several variables.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"phenomenon", ipa:"/fɪˈnɒm.ɪ.nən/", vi:"hiện tượng", ex:"Climate change is a global phenomenon.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"paradigm", ipa:"/ˈpær.ə.daɪm/", vi:"hệ hình, mô hình tư duy", ex:"This discovery created a new paradigm.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"ambiguous", ipa:"/æmˈbɪɡ.ju.əs/", vi:"mơ hồ, không rõ ràng", ex:"The instructions were ambiguous.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"coherent", ipa:"/kəʊˈhɪə.rənt/", vi:"mạch lạc, nhất quán", ex:"She gave a coherent argument.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"consensus", ipa:"/kənˈsen.səs/", vi:"sự đồng thuận", ex:"The group reached a consensus.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"discrepancy", ipa:"/dɪˈskrep.ən.si/", vi:"sự khác biệt, mâu thuẫn", ex:"There's a discrepancy between the two reports.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"implication", ipa:"/ˌɪm.plɪˈkeɪ.ʃən/", vi:"hàm ý, hệ quả", ex:"The findings have important implications.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"inference", ipa:"/ˈɪn.fər.əns/", vi:"suy luận", ex:"She made an inference based on the clues.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"notion", ipa:"/ˈnəʊ.ʃən/", vi:"khái niệm, quan niệm", ex:"He rejected the notion that money brings happiness.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"plausible", ipa:"/ˈplɔː.zə.bəl/", vi:"có vẻ hợp lý", ex:"Her explanation seemed plausible.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"premise", ipa:"/ˈprem.ɪs/", vi:"tiền đề", ex:"The argument is based on a false premise.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"rigorous", ipa:"/ˈrɪɡ.ər.əs/", vi:"nghiêm ngặt, chặt chẽ", ex:"The study followed a rigorous methodology.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"substantiate", ipa:"/səbˈstæn.ʃi.eɪt/", vi:"chứng minh, xác thực", ex:"She substantiated her claim with data.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"underlying", ipa:"/ˌʌn.dəˈlaɪ.ɪŋ/", vi:"tiềm ẩn, cơ bản", ex:"They investigated the underlying cause.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"arbitrary", ipa:"/ˈɑː.bɪ.trər.i/", vi:"tùy tiện, ngẫu nhiên", ex:"The decision seemed arbitrary.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"comprehensive", ipa:"/ˌkɒm.prɪˈhen.sɪv/", vi:"toàn diện", ex:"The report gives a comprehensive overview.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"explicit", ipa:"/ɪkˈsplɪs.ɪt/", vi:"rõ ràng, minh bạch", ex:"He gave explicit instructions.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"implicit", ipa:"/ɪmˈplɪs.ɪt/", vi:"ngầm hiểu, hàm ẩn", ex:"There was an implicit agreement between them.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"feasible", ipa:"/ˈfiː.zə.bəl/", vi:"khả thi", ex:"Is this plan financially feasible?", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"integral", ipa:"/ˈɪn.tɪ.ɡrəl/", vi:"thiết yếu, không thể tách rời", ex:"Trust is integral to any relationship.", cat:"Academic Vocabulary", level:"Nâng cao"},
+  {w:"contemporary", ipa:"/kənˈtem.pər.ər.i/", vi:"đương đại", ex:"She studies contemporary art.", cat:"Academic Vocabulary", level:"Nâng cao"},
+
+  // ===== NÂNG CAO: Abstract & Philosophy =====
+  {w:"existence", ipa:"/ɪɡˈzɪs.təns/", vi:"sự tồn tại", ex:"They questioned the meaning of existence.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"consciousness", ipa:"/ˈkɒn.ʃəs.nəs/", vi:"ý thức", ex:"The book explores human consciousness.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"morality", ipa:"/məˈræl.ə.ti/", vi:"đạo đức", ex:"The debate centered on morality.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"ethics", ipa:"/ˈeθ.ɪks/", vi:"đạo đức học, luân lý", ex:"Doctors must follow strict ethics.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"virtue", ipa:"/ˈvɜː.tʃuː/", vi:"đức hạnh", ex:"Patience is considered a virtue.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"rationality", ipa:"/ˌræʃ.əˈnæl.ə.ti/", vi:"tính hợp lý, lý trí", ex:"Economics assumes human rationality.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"subjective", ipa:"/səbˈdʒek.tɪv/", vi:"mang tính chủ quan", ex:"Beauty is subjective.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"objective", ipa:"/əbˈdʒek.tɪv/", vi:"khách quan", ex:"Try to give an objective opinion.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"paradox", ipa:"/ˈpær.ə.dɒks/", vi:"nghịch lý", ex:"It's a paradox that less can be more.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"dilemma", ipa:"/dɪˈlem.ə/", vi:"tình thế khó xử", ex:"She faced a difficult moral dilemma.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"determinism", ipa:"/dɪˈtɜː.mɪ.nɪ.zəm/", vi:"thuyết tất định", ex:"Determinism argues everything has a cause.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"free will", ipa:"/friː wɪl/", vi:"ý chí tự do", ex:"Philosophers debate whether free will exists.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"metaphysics", ipa:"/ˌmet.əˈfɪz.ɪks/", vi:"siêu hình học", ex:"Metaphysics studies the nature of reality.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"epistemology", ipa:"/ɪˌpɪs.təˈmɒl.ə.dʒi/", vi:"nhận thức luận", ex:"Epistemology examines how we know things.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"absurd", ipa:"/əbˈsɜːd/", vi:"vô lý, phi lý", ex:"The situation seemed absurd.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"transcend", ipa:"/trænˈsend/", vi:"vượt lên trên", ex:"Great art can transcend language barriers.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"ideology", ipa:"/ˌaɪ.diˈɒl.ə.dʒi/", vi:"hệ tư tưởng", ex:"Their political ideology shaped the policy.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"dogma", ipa:"/ˈdɒɡ.mə/", vi:"giáo điều", ex:"He questioned religious dogma.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"skepticism", ipa:"/ˈskep.tɪ.sɪ.zəm/", vi:"chủ nghĩa hoài nghi", ex:"She approached the claim with skepticism.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"intuition", ipa:"/ˌɪn.tjuˈɪʃ.ən/", vi:"trực giác", ex:"Trust your intuition when in doubt.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"autonomy", ipa:"/ɔːˈtɒn.ə.mi/", vi:"quyền tự chủ", ex:"Teenagers seek more autonomy.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"authenticity", ipa:"/ˌɔː.θenˈtɪs.ə.ti/", vi:"tính xác thực, chân thực", ex:"The painting's authenticity was questioned.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"existential", ipa:"/ˌeɡ.zɪˈsten.ʃəl/", vi:"thuộc về hiện sinh, sinh tồn", ex:"He went through an existential crisis.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"utilitarian", ipa:"/juːˌtɪl.ɪˈteə.ri.ən/", vi:"thuộc chủ nghĩa vị lợi", ex:"Utilitarian ethics focus on overall happiness.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+  {w:"nihilism", ipa:"/ˈnaɪ.hɪ.lɪ.zəm/", vi:"chủ nghĩa hư vô", ex:"Nihilism denies any inherent meaning in life.", cat:"Abstract & Philosophy", level:"Nâng cao"},
+
+  // ===== NÂNG CAO: Advanced Finance =====
+  {w:"asset", ipa:"/ˈæs.et/", vi:"tài sản", ex:"Property is a valuable asset.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"liability", ipa:"/ˌlaɪ.əˈbɪl.ə.ti/", vi:"khoản nợ, trách nhiệm pháp lý", ex:"The loan is recorded as a liability.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"equity", ipa:"/ˈek.wə.ti/", vi:"vốn chủ sở hữu", ex:"They invested in company equity.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"dividend", ipa:"/ˈdɪv.ɪ.dend/", vi:"cổ tức", ex:"Shareholders received a dividend this year.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"portfolio", ipa:"/pɔːtˈfəʊ.li.əʊ/", vi:"danh mục đầu tư", ex:"She diversified her investment portfolio.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"hedge", ipa:"/hedʒ/", vi:"phòng ngừa rủi ro tài chính", ex:"Investors hedge against market risk.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"derivative", ipa:"/dɪˈrɪv.ə.tɪv/", vi:"công cụ phái sinh", ex:"Derivatives can be risky investments.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"liquidity", ipa:"/lɪˈkwɪd.ə.ti/", vi:"tính thanh khoản", ex:"The company needs more liquidity.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"volatility", ipa:"/ˌvɒl.əˈtɪl.ə.ti/", vi:"sự biến động", ex:"Stock market volatility worried investors.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"arbitrage", ipa:"/ˈɑː.bɪ.trɑːʒ/", vi:"kinh doanh chênh lệch giá", ex:"Traders profit through arbitrage.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"collateral", ipa:"/kəˈlæt.ər.əl/", vi:"tài sản thế chấp", ex:"The house was used as collateral for the loan.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"bankruptcy", ipa:"/ˈbæŋk.rʌpt.si/", vi:"sự phá sản", ex:"The company filed for bankruptcy.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"audit", ipa:"/ˈɔː.dɪt/", vi:"kiểm toán", ex:"The firm underwent a financial audit.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"subsidy", ipa:"/ˈsʌb.sɪ.di/", vi:"trợ cấp", ex:"Farmers receive government subsidies.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"tariff", ipa:"/ˈtær.ɪf/", vi:"thuế quan", ex:"New tariffs raised import costs.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"depreciation", ipa:"/dɪˌpriː.ʃiˈeɪ.ʃən/", vi:"sự khấu hao, mất giá", ex:"Depreciation reduces the value of assets over time.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"amortization", ipa:"/əˌmɔː.taɪˈzeɪ.ʃən/", vi:"sự phân bổ khoản vay", ex:"The loan has a 20-year amortization period.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"solvency", ipa:"/ˈsɒl.vən.si/", vi:"khả năng thanh toán", ex:"The audit confirmed the company's solvency.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"capital", ipa:"/ˈkæp.ɪ.təl/", vi:"vốn", ex:"They raised capital to expand the business.", cat:"Advanced Finance", level:"Nâng cao"},
+  {w:"leverage", ipa:"/ˈliː.vər.ɪdʒ/", vi:"đòn bẩy tài chính", ex:"The firm used leverage to finance the deal.", cat:"Advanced Finance", level:"Nâng cao"},
+
+  // ===== NÂNG CAO: Advanced Technology & AI =====
+  {w:"algorithm", ipa:"/ˈæl.ɡə.rɪ.ðəm/", vi:"thuật toán", ex:"The algorithm sorts data efficiently.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"artificial intelligence", ipa:"/ˌɑː.tɪˈfɪʃ.əl ɪnˈtel.ɪ.dʒəns/", vi:"trí tuệ nhân tạo", ex:"Artificial intelligence is transforming many industries.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"automation", ipa:"/ˌɔː.təˈmeɪ.ʃən/", vi:"tự động hóa", ex:"Automation reduced manufacturing costs.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"encryption", ipa:"/ɪnˈkrɪp.ʃən/", vi:"mã hóa", ex:"The data is protected by encryption.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"bandwidth", ipa:"/ˈbænd.wɪtθ/", vi:"băng thông", ex:"This connection has limited bandwidth.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"interface", ipa:"/ˈɪn.tə.feɪs/", vi:"giao diện", ex:"The app has a simple user interface.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"database", ipa:"/ˈdeɪ.tə.beɪs/", vi:"cơ sở dữ liệu", ex:"Customer information is stored in a database.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"cloud computing", ipa:"/klaʊd kəmˈpjuː.tɪŋ/", vi:"điện toán đám mây", ex:"Cloud computing lets you store data online.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"cybersecurity", ipa:"/ˈsaɪ.bər.sɪˌkjʊə.rə.ti/", vi:"an ninh mạng", ex:"Cybersecurity protects against online attacks.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"virtual reality", ipa:"/ˈvɜː.tʃu.əl riˈæl.ə.ti/", vi:"thực tế ảo", ex:"Virtual reality creates an immersive experience.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"augmented reality", ipa:"/ɔːɡˈmen.tɪd riˈæl.ə.ti/", vi:"thực tế tăng cường", ex:"The app uses augmented reality for navigation.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"blockchain", ipa:"/ˈblɒk.tʃeɪn/", vi:"chuỗi khối", ex:"Blockchain technology powers cryptocurrencies.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"neural network", ipa:"/ˈnjʊə.rəl ˈnet.wɜːk/", vi:"mạng nơ-ron", ex:"The neural network learned to recognize faces.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"machine learning", ipa:"/məˈʃiːn ˈlɜː.nɪŋ/", vi:"học máy", ex:"Machine learning improves with more data.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"biometric", ipa:"/ˌbaɪ.əʊˈmet.rɪk/", vi:"thuộc về sinh trắc học", ex:"The phone uses biometric fingerprint scanning.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"semiconductor", ipa:"/ˌsem.i.kənˈdʌk.tər/", vi:"chất bán dẫn", ex:"Semiconductors are essential for electronics.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"protocol", ipa:"/ˈprəʊ.tə.kɒl/", vi:"giao thức", ex:"Computers communicate using a shared protocol.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"firmware", ipa:"/ˈfɜːm.weər/", vi:"phần sụn", ex:"The device needs a firmware update.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"latency", ipa:"/ˈleɪ.tən.si/", vi:"độ trễ", ex:"Low latency is important for online gaming.", cat:"Advanced Technology", level:"Nâng cao"},
+  {w:"scalability", ipa:"/ˌskeɪ.ləˈbɪl.ə.ti/", vi:"khả năng mở rộng", ex:"The system was designed for scalability.", cat:"Advanced Technology", level:"Nâng cao"},
+
+  // ===== NÂNG CAO: Formal Expressions =====
+  {w:"nevertheless", ipa:"/ˌnev.ə.ðəˈles/", vi:"tuy nhiên", ex:"The plan was risky; nevertheless, they proceeded.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"furthermore", ipa:"/ˈfɜː.ðə.mɔːr/", vi:"hơn nữa", ex:"Furthermore, the report lacks sufficient data.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"notwithstanding", ipa:"/ˌnɒt.wɪðˈstæn.dɪŋ/", vi:"mặc dù, bất kể", ex:"Notwithstanding the risks, they invested heavily.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"henceforth", ipa:"/ˌhens.ˈfɔːθ/", vi:"từ nay trở đi", ex:"Henceforth, all reports must be submitted online.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"albeit", ipa:"/ɔːlˈbiː.ɪt/", vi:"mặc dù", ex:"The results were positive, albeit limited.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"whereas", ipa:"/weərˈæz/", vi:"trong khi đó", ex:"He is quiet, whereas his brother is outgoing.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"thereby", ipa:"/ðeəˈbaɪ/", vi:"nhờ đó, do đó", ex:"They automated the process, thereby saving time.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"hence", ipa:"/hens/", vi:"do đó, vì vậy", ex:"The bridge was closed; hence, traffic increased.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"likewise", ipa:"/ˈlaɪk.waɪz/", vi:"tương tự như vậy", ex:"She studied hard, and her brother did likewise.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"consequently", ipa:"/ˈkɒn.sɪ.kwənt.li/", vi:"do đó, kết quả là", ex:"It rained heavily; consequently, the game was cancelled.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"nonetheless", ipa:"/ˌnʌn.ðəˈles/", vi:"tuy vậy", ex:"It was expensive; nonetheless, she bought it.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"moreover", ipa:"/mɔːˈrəʊ.vər/", vi:"hơn nữa", ex:"Moreover, the plan requires additional funding.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"subsequently", ipa:"/ˈsʌb.sɪ.kwənt.li/", vi:"sau đó", ex:"He was promoted and subsequently relocated.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"hitherto", ipa:"/ˌhɪð.əˈtuː/", vi:"cho đến nay", ex:"The method was hitherto unknown.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"aforementioned", ipa:"/əˈfɔːˌmen.ʃənd/", vi:"đã được đề cập ở trên", ex:"The aforementioned rules apply to all employees.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"pursuant", ipa:"/pəˈsjuː.ənt/", vi:"theo quy định của (pháp lý)", ex:"Pursuant to the agreement, payment is due monthly.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"wherein", ipa:"/weərˈɪn/", vi:"trong đó (trang trọng)", ex:"The report describes a process wherein data is verified.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"insofar", ipa:"/ˌɪn.səˈfɑːr/", vi:"trong chừng mực mà", ex:"The policy applies insofar as it is legal.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"per se", ipa:"/pɜː ˈseɪ/", vi:"tự bản thân nó", ex:"The idea isn't bad per se, but the timing is wrong.", cat:"Formal Expressions", level:"Nâng cao"},
+  {w:"vis-à-vis", ipa:"/ˌviː.zɑː.ˈviː/", vi:"so với, đối với", ex:"Consider our position vis-à-vis our competitors.", cat:"Formal Expressions", level:"Nâng cao"},
+
+  // ===== CƠ BẢN: Kitchen & Cooking =====
+  {w:"oven", ipa:"/ˈʌv.ən/", vi:"lò nướng", ex:"She baked cookies in the oven.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"stove", ipa:"/stəʊv/", vi:"bếp nấu", ex:"He turned on the stove to cook dinner.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"fridge", ipa:"/frɪdʒ/", vi:"tủ lạnh", ex:"Put the milk back in the fridge.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"freezer", ipa:"/ˈfriː.zər/", vi:"tủ đông", ex:"The ice cream is in the freezer.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"sink", ipa:"/sɪŋk/", vi:"bồn rửa", ex:"Wash the dishes in the sink.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"faucet", ipa:"/ˈfɔː.sɪt/", vi:"vòi nước", ex:"Turn off the faucet when you're done.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"dishwasher", ipa:"/ˈdɪʃˌwɒʃ.ər/", vi:"máy rửa bát", ex:"Load the plates into the dishwasher.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"kettle", ipa:"/ˈket.əl/", vi:"ấm đun nước", ex:"She boiled water in the kettle.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"blender", ipa:"/ˈblen.dər/", vi:"máy xay sinh tố", ex:"He made a smoothie in the blender.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"saucepan", ipa:"/ˈsɔːs.pæn/", vi:"nồi nhỏ có cán", ex:"Heat the sauce in a saucepan.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"frying pan", ipa:"/ˈfraɪ.ɪŋ pæn/", vi:"chảo chiên", ex:"Cook the eggs in a frying pan.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"cutting board", ipa:"/ˈkʌt.ɪŋ bɔːd/", vi:"cái thớt", ex:"Chop the onions on the cutting board.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"colander", ipa:"/ˈkʌl.ən.dər/", vi:"cái rổ để ráo nước", ex:"Drain the pasta in a colander.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"whisk", ipa:"/wɪsk/", vi:"cái đánh trứng", ex:"Whisk the eggs until fluffy.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"spatula", ipa:"/ˈspætʃ.ə.lə/", vi:"cái xẻng bếp", ex:"Flip the pancake with a spatula.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"ladle", ipa:"/ˈleɪ.dəl/", vi:"cái muôi", ex:"Serve the soup with a ladle.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"grater", ipa:"/ˈɡreɪ.tər/", vi:"cái bào", ex:"Use a grater to shred the cheese.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"peeler", ipa:"/ˈpiː.lər/", vi:"dụng cụ gọt vỏ", ex:"She used a peeler for the potatoes.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"apron", ipa:"/ˈeɪ.prən/", vi:"tạp dề", ex:"He wore an apron while cooking.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+  {w:"dish rack", ipa:"/dɪʃ ræk/", vi:"giá để bát đĩa", ex:"Put the clean plates on the dish rack.", cat:"Kitchen & Cooking", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Furniture & Home =====
+  {w:"sofa", ipa:"/ˈsəʊ.fə/", vi:"ghế sofa", ex:"They relaxed on the sofa.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"armchair", ipa:"/ˈɑːm.tʃeər/", vi:"ghế bành", ex:"He fell asleep in his armchair.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"wardrobe", ipa:"/ˈwɔː.drəʊb/", vi:"tủ quần áo", ex:"She hung her coat in the wardrobe.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"bookshelf", ipa:"/ˈbʊk.ʃelf/", vi:"kệ sách", ex:"The bookshelf is full of novels.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"drawer", ipa:"/drɔːr/", vi:"ngăn kéo", ex:"He put the papers in the drawer.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"cushion", ipa:"/ˈkʊʃ.ən/", vi:"nệm, gối tựa", ex:"She fluffed up the cushions.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"rug", ipa:"/rʌɡ/", vi:"tấm thảm nhỏ", ex:"There's a rug in front of the fireplace.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"staircase", ipa:"/ˈsteə.keɪs/", vi:"cầu thang", ex:"The staircase leads to the bedrooms.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"balcony", ipa:"/ˈbæl.kə.ni/", vi:"ban công", ex:"They had coffee on the balcony.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"ceiling", ipa:"/ˈsiː.lɪŋ/", vi:"trần nhà", ex:"The lamp hangs from the ceiling.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"doorbell", ipa:"/ˈdɔː.bel/", vi:"chuông cửa", ex:"She rang the doorbell twice.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"fence", ipa:"/fens/", vi:"hàng rào", ex:"They built a fence around the garden.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"driveway", ipa:"/ˈdraɪv.weɪ/", vi:"lối vào nhà cho xe", ex:"The car is parked in the driveway.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"chimney", ipa:"/ˈtʃɪm.ni/", vi:"ống khói", ex:"Smoke rose from the chimney.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"attic", ipa:"/ˈæt.ɪk/", vi:"gác xép", ex:"Old boxes are stored in the attic.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"basement", ipa:"/ˈbeɪ.smənt/", vi:"tầng hầm", ex:"They keep tools in the basement.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"porch", ipa:"/pɔːtʃ/", vi:"hiên nhà", ex:"They sat on the porch in the evening.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"windowsill", ipa:"/ˈwɪn.dəʊ.sɪl/", vi:"bệ cửa sổ", ex:"She placed flowers on the windowsill.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"doormat", ipa:"/ˈdɔː.mæt/", vi:"tấm thảm chùi chân", ex:"Wipe your shoes on the doormat.", cat:"Furniture & Home", level:"Cơ bản"},
+  {w:"skylight", ipa:"/ˈskaɪ.laɪt/", vi:"cửa sổ trần", ex:"The skylight lets in natural light.", cat:"Furniture & Home", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Occupations =====
+  {w:"electrician", ipa:"/ɪˌlekˈtrɪʃ.ən/", vi:"thợ điện", ex:"The electrician fixed the wiring.", cat:"Occupations", level:"Cơ bản"},
+  {w:"plumber", ipa:"/ˈplʌm.ər/", vi:"thợ sửa ống nước", ex:"We called a plumber to fix the leak.", cat:"Occupations", level:"Cơ bản"},
+  {w:"mechanic", ipa:"/məˈkæn.ɪk/", vi:"thợ sửa xe", ex:"The mechanic repaired the engine.", cat:"Occupations", level:"Cơ bản"},
+  {w:"carpenter", ipa:"/ˈkɑː.pɪn.tər/", vi:"thợ mộc", ex:"The carpenter built a wooden table.", cat:"Occupations", level:"Cơ bản"},
+  {w:"librarian", ipa:"/laɪˈbreə.ri.ən/", vi:"thủ thư", ex:"The librarian helped me find a book.", cat:"Occupations", level:"Cơ bản"},
+  {w:"pharmacist", ipa:"/ˈfɑː.mə.sɪst/", vi:"dược sĩ", ex:"The pharmacist gave me my medicine.", cat:"Occupations", level:"Cơ bản"},
+  {w:"accountant", ipa:"/əˈkaʊn.tənt/", vi:"kế toán viên", ex:"The accountant prepared the tax report.", cat:"Occupations", level:"Cơ bản"},
+  {w:"architect", ipa:"/ˈɑː.kɪ.tekt/", vi:"kiến trúc sư", ex:"The architect designed the new building.", cat:"Occupations", level:"Cơ bản"},
+  {w:"surgeon", ipa:"/ˈsɜː.dʒən/", vi:"bác sĩ phẫu thuật", ex:"The surgeon performed the operation.", cat:"Occupations", level:"Cơ bản"},
+  {w:"veterinarian", ipa:"/ˌvet.ər.ɪˈneə.ri.ən/", vi:"bác sĩ thú y", ex:"The veterinarian treated the injured dog.", cat:"Occupations", level:"Cơ bản"},
+  {w:"firefighter", ipa:"/ˈfaɪəˌfaɪ.tər/", vi:"lính cứu hỏa", ex:"Firefighters rushed to the burning building.", cat:"Occupations", level:"Cơ bản"},
+  {w:"paramedic", ipa:"/ˌpær.əˈmed.ɪk/", vi:"nhân viên y tế cấp cứu", ex:"The paramedic treated the patient at the scene.", cat:"Occupations", level:"Cơ bản"},
+  {w:"photographer", ipa:"/fəˈtɒɡ.rə.fər/", vi:"nhiếp ảnh gia", ex:"The photographer captured the sunset.", cat:"Occupations", level:"Cơ bản"},
+  {w:"chef", ipa:"/ʃef/", vi:"đầu bếp", ex:"The chef prepared a delicious meal.", cat:"Occupations", level:"Cơ bản"},
+  {w:"baker", ipa:"/ˈbeɪ.kər/", vi:"thợ làm bánh", ex:"The baker makes fresh bread every morning.", cat:"Occupations", level:"Cơ bản"},
+  {w:"butcher", ipa:"/ˈbʊtʃ.ər/", vi:"người bán thịt", ex:"She bought meat from the butcher.", cat:"Occupations", level:"Cơ bản"},
+  {w:"hairdresser", ipa:"/ˈheəˌdres.ər/", vi:"thợ làm tóc", ex:"The hairdresser cut my hair short.", cat:"Occupations", level:"Cơ bản"},
+  {w:"farmer", ipa:"/ˈfɑː.mər/", vi:"nông dân", ex:"The farmer grows rice and vegetables.", cat:"Occupations", level:"Cơ bản"},
+  {w:"fisherman", ipa:"/ˈfɪʃ.ə.mən/", vi:"ngư dân", ex:"The fisherman caught a big fish.", cat:"Occupations", level:"Cơ bản"},
+  {w:"pilot", ipa:"/ˈpaɪ.lət/", vi:"phi công", ex:"The pilot landed the plane safely.", cat:"Occupations", level:"Cơ bản"},
+  {w:"flight attendant", ipa:"/flaɪt əˈten.dənt/", vi:"tiếp viên hàng không", ex:"The flight attendant served drinks.", cat:"Occupations", level:"Cơ bản"},
+  {w:"translator", ipa:"/trænzˈleɪ.tər/", vi:"người phiên dịch", ex:"The translator helped during the meeting.", cat:"Occupations", level:"Cơ bản"},
+  {w:"receptionist", ipa:"/rɪˈsep.ʃən.ɪst/", vi:"nhân viên lễ tân", ex:"The receptionist greeted the guests.", cat:"Occupations", level:"Cơ bản"},
+  {w:"security guard", ipa:"/sɪˈkjʊə.rə.ti ɡɑːd/", vi:"nhân viên bảo vệ", ex:"The security guard checked everyone's badge.", cat:"Occupations", level:"Cơ bản"},
+  {w:"janitor", ipa:"/ˈdʒæn.ɪ.tər/", vi:"người dọn vệ sinh", ex:"The janitor cleaned the hallway.", cat:"Occupations", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Vehicles =====
+  {w:"motorcycle", ipa:"/ˈməʊ.tə.saɪ.kəl/", vi:"xe máy", ex:"He rides a motorcycle to work.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"bicycle", ipa:"/ˈbaɪ.sɪ.kəl/", vi:"xe đạp", ex:"She rides her bicycle every morning.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"scooter", ipa:"/ˈskuː.tər/", vi:"xe tay ga", ex:"He bought a new scooter.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"van", ipa:"/væn/", vi:"xe tải nhỏ", ex:"They loaded boxes into the van.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"truck", ipa:"/trʌk/", vi:"xe tải", ex:"The truck delivered furniture.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"taxi", ipa:"/ˈtæk.si/", vi:"xe taxi", ex:"We took a taxi to the airport.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"ambulance", ipa:"/ˈæm.bjə.ləns/", vi:"xe cứu thương", ex:"The ambulance arrived quickly.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"ferry", ipa:"/ˈfer.i/", vi:"phà", ex:"They crossed the river by ferry.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"subway", ipa:"/ˈsʌb.weɪ/", vi:"tàu điện ngầm", ex:"She takes the subway to work.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"tram", ipa:"/træm/", vi:"tàu điện", ex:"The tram runs through the city center.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"helicopter", ipa:"/ˈhel.ɪ.kɒp.tər/", vi:"trực thăng", ex:"The helicopter flew over the city.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"yacht", ipa:"/jɒt/", vi:"du thuyền", ex:"They sailed on a luxury yacht.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"canoe", ipa:"/kəˈnuː/", vi:"xuồng, ca-nô", ex:"They paddled a canoe down the river.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"wheel", ipa:"/wiːl/", vi:"bánh xe", ex:"The car has four wheels.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"engine", ipa:"/ˈen.dʒɪn/", vi:"động cơ", ex:"The engine needs an oil change.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"brake", ipa:"/breɪk/", vi:"phanh, thắng", ex:"He hit the brakes suddenly.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"gear", ipa:"/ɡɪər/", vi:"số (xe)", ex:"Shift into second gear.", cat:"Vehicles", level:"Cơ bản"},
+  {w:"headlight", ipa:"/ˈhed.laɪt/", vi:"đèn pha", ex:"Turn on your headlights at night.", cat:"Vehicles", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Sports Equipment =====
+  {w:"racket", ipa:"/ˈræk.ɪt/", vi:"vợt (tennis, cầu lông)", ex:"She swung her tennis racket.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"helmet", ipa:"/ˈhel.mət/", vi:"mũ bảo hiểm", ex:"Always wear a helmet when cycling.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"goggles", ipa:"/ˈɡɒɡ.əlz/", vi:"kính bảo hộ", ex:"He wore goggles while swimming.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"jersey", ipa:"/ˈdʒɜː.zi/", vi:"áo thi đấu", ex:"The player wore his team's jersey.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"cleats", ipa:"/kliːts/", vi:"giày đinh thể thao", ex:"He put on his soccer cleats.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"dumbbell", ipa:"/ˈdʌm.bel/", vi:"tạ tay", ex:"She lifted dumbbells at the gym.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"treadmill", ipa:"/ˈtred.mɪl/", vi:"máy chạy bộ", ex:"He ran on the treadmill for an hour.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"mat", ipa:"/mæt/", vi:"thảm tập", ex:"She stretched on a yoga mat.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"whistle", ipa:"/ˈwɪs.əl/", vi:"còi", ex:"The referee blew the whistle.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"net", ipa:"/net/", vi:"lưới", ex:"The ball hit the net.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"glove", ipa:"/ɡlʌv/", vi:"găng tay thể thao", ex:"The goalkeeper wore special gloves.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"paddle", ipa:"/ˈpæd.əl/", vi:"mái chèo", ex:"They used a paddle to steer the boat.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"skateboard", ipa:"/ˈskeɪt.bɔːd/", vi:"ván trượt", ex:"He rode his skateboard in the park.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"surfboard", ipa:"/ˈsɜːf.bɔːd/", vi:"ván lướt sóng", ex:"She carried her surfboard to the beach.", cat:"Sports Equipment", level:"Cơ bản"},
+  {w:"snorkel", ipa:"/ˈsnɔː.kəl/", vi:"ống thở lặn", ex:"They used a snorkel to explore the reef.", cat:"Sports Equipment", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Public Places =====
+  {w:"courthouse", ipa:"/ˈkɔːt.haʊs/", vi:"tòa án", ex:"The trial was held at the courthouse.", cat:"Public Places", level:"Cơ bản"},
+  {w:"city hall", ipa:"/ˈsɪt.i hɔːl/", vi:"tòa thị chính", ex:"The mayor works at city hall.", cat:"Public Places", level:"Cơ bản"},
+  {w:"fire station", ipa:"/faɪər ˈsteɪ.ʃən/", vi:"trạm cứu hỏa", ex:"The fire station is near the school.", cat:"Public Places", level:"Cơ bản"},
+  {w:"police station", ipa:"/pəˈliːs ˈsteɪ.ʃən/", vi:"đồn cảnh sát", ex:"He reported the theft at the police station.", cat:"Public Places", level:"Cơ bản"},
+  {w:"post office", ipa:"/pəʊst ˈɒf.ɪs/", vi:"bưu điện", ex:"She mailed the package at the post office.", cat:"Public Places", level:"Cơ bản"},
+  {w:"cemetery", ipa:"/ˈsem.ə.tri/", vi:"nghĩa trang", ex:"They visited the cemetery to pay respects.", cat:"Public Places", level:"Cơ bản"},
+  {w:"temple", ipa:"/ˈtem.pəl/", vi:"đền, chùa", ex:"They prayed at the temple.", cat:"Public Places", level:"Cơ bản"},
+  {w:"church", ipa:"/tʃɜːtʃ/", vi:"nhà thờ", ex:"They got married in a church.", cat:"Public Places", level:"Cơ bản"},
+  {w:"mosque", ipa:"/mɒsk/", vi:"nhà thờ Hồi giáo", ex:"Muslims pray at the mosque.", cat:"Public Places", level:"Cơ bản"},
+  {w:"amusement park", ipa:"/əˈmjuːz.mənt pɑːk/", vi:"công viên giải trí", ex:"The kids loved the amusement park.", cat:"Public Places", level:"Cơ bản"},
+  {w:"zoo", ipa:"/zuː/", vi:"sở thú", ex:"We saw elephants at the zoo.", cat:"Public Places", level:"Cơ bản"},
+  {w:"aquarium", ipa:"/əˈkweə.ri.əm/", vi:"thủy cung", ex:"The aquarium has colorful fish.", cat:"Public Places", level:"Cơ bản"},
+  {w:"botanical garden", ipa:"/bəˈtæn.ɪ.kəl ˈɡɑː.dən/", vi:"vườn bách thảo", ex:"They walked through the botanical garden.", cat:"Public Places", level:"Cơ bản"},
+  {w:"parking lot", ipa:"/ˈpɑː.kɪŋ lɒt/", vi:"bãi đỗ xe", ex:"The parking lot was full.", cat:"Public Places", level:"Cơ bản"},
+  {w:"gas station", ipa:"/ɡæs ˈsteɪ.ʃən/", vi:"trạm xăng", ex:"We stopped at a gas station.", cat:"Public Places", level:"Cơ bản"},
+  {w:"harbor", ipa:"/ˈhɑː.bər/", vi:"bến cảng", ex:"Boats were docked in the harbor.", cat:"Public Places", level:"Cơ bản"},
+  {w:"pier", ipa:"/pɪər/", vi:"cầu tàu", ex:"They walked along the pier.", cat:"Public Places", level:"Cơ bản"},
+  {w:"marketplace", ipa:"/ˈmɑː.kɪt.pleɪs/", vi:"khu chợ", ex:"Vendors sold fruit at the marketplace.", cat:"Public Places", level:"Cơ bản"},
+  {w:"town square", ipa:"/taʊn skweər/", vi:"quảng trường thị trấn", ex:"People gathered in the town square.", cat:"Public Places", level:"Cơ bản"},
+  {w:"monument", ipa:"/ˈmɒn.jə.mənt/", vi:"tượng đài, di tích", ex:"The monument honors fallen soldiers.", cat:"Public Places", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Movement Verbs =====
+  {w:"crawl", ipa:"/krɔːl/", vi:"bò", ex:"The baby began to crawl.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"climb", ipa:"/klaɪm/", vi:"trèo, leo", ex:"They climbed the mountain slowly.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"jump", ipa:"/dʒʌmp/", vi:"nhảy", ex:"The dog jumped over the fence.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"leap", ipa:"/liːp/", vi:"nhảy vọt", ex:"She leaped across the puddle.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"dash", ipa:"/dæʃ/", vi:"chạy vội", ex:"He dashed to catch the bus.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"wander", ipa:"/ˈwɒn.dər/", vi:"đi lang thang", ex:"They wandered around the old town.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"stroll", ipa:"/strəʊl/", vi:"đi dạo thong thả", ex:"We strolled along the beach.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"march", ipa:"/mɑːtʃ/", vi:"đi diễu hành", ex:"The soldiers marched in line.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"tiptoe", ipa:"/ˈtɪp.təʊ/", vi:"đi rón rén", ex:"She tiptoed past the sleeping baby.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"stumble", ipa:"/ˈstʌm.bəl/", vi:"vấp ngã, loạng choạng", ex:"He stumbled over a rock.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"slide", ipa:"/slaɪd/", vi:"trượt", ex:"The kids slid down the hill.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"glide", ipa:"/ɡlaɪd/", vi:"lướt nhẹ nhàng", ex:"The swan glided across the lake.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"dive", ipa:"/daɪv/", vi:"lặn, lao xuống", ex:"She dove into the pool.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"plunge", ipa:"/plʌndʒ/", vi:"lao mình xuống", ex:"He plunged into the cold water.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"tumble", ipa:"/ˈtʌm.bəl/", vi:"ngã lộn nhào", ex:"The child tumbled down the stairs.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"sprint", ipa:"/sprɪnt/", vi:"chạy nước rút", ex:"She sprinted to the finish line.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"rush", ipa:"/rʌʃ/", vi:"vội vã", ex:"They rushed to catch the train.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"wobble", ipa:"/ˈwɒb.əl/", vi:"lảo đảo, lung lay", ex:"The table wobbled on the uneven floor.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"hop", ipa:"/hɒp/", vi:"nhảy lò cò", ex:"The rabbit hopped across the yard.", cat:"Movement Verbs", level:"Cơ bản"},
+  {w:"drift", ipa:"/drɪft/", vi:"trôi dạt", ex:"The boat drifted out to sea.", cat:"Movement Verbs", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Appearance & Physical Description =====
+  {w:"slim", ipa:"/slɪm/", vi:"mảnh mai, thon gọn", ex:"She has a slim figure.", cat:"Appearance", level:"Cơ bản"},
+  {w:"chubby", ipa:"/ˈtʃʌb.i/", vi:"mũm mĩm, mập mạp", ex:"The baby has chubby cheeks.", cat:"Appearance", level:"Cơ bản"},
+  {w:"muscular", ipa:"/ˈmʌs.kjə.lər/", vi:"cơ bắp, vạm vỡ", ex:"He has a muscular build.", cat:"Appearance", level:"Cơ bản"},
+  {w:"bald", ipa:"/bɔːld/", vi:"hói đầu", ex:"Her grandfather is bald.", cat:"Appearance", level:"Cơ bản"},
+  {w:"curly", ipa:"/ˈkɜː.li/", vi:"xoăn", ex:"She has curly hair.", cat:"Appearance", level:"Cơ bản"},
+  {w:"straight", ipa:"/streɪt/", vi:"thẳng (tóc)", ex:"He has straight black hair.", cat:"Appearance", level:"Cơ bản"},
+  {w:"freckles", ipa:"/ˈfrek.əlz/", vi:"tàn nhang", ex:"She has freckles on her nose.", cat:"Appearance", level:"Cơ bản"},
+  {w:"wrinkles", ipa:"/ˈrɪŋ.kəlz/", vi:"nếp nhăn", ex:"He has wrinkles around his eyes.", cat:"Appearance", level:"Cơ bản"},
+  {w:"tanned", ipa:"/tænd/", vi:"rám nắng", ex:"She got tanned after the beach trip.", cat:"Appearance", level:"Cơ bản"},
+  {w:"pale", ipa:"/peɪl/", vi:"xanh xao, nhợt nhạt", ex:"He looked pale after being sick.", cat:"Appearance", level:"Cơ bản"},
+  {w:"elegant", ipa:"/ˈel.ɪ.ɡənt/", vi:"thanh lịch", ex:"She wore an elegant dress.", cat:"Appearance", level:"Cơ bản"},
+  {w:"scruffy", ipa:"/ˈskrʌf.i/", vi:"lôi thôi, luộm thuộm", ex:"He looked scruffy after camping.", cat:"Appearance", level:"Cơ bản"},
+  {w:"tattoo", ipa:"/tæˈtuː/", vi:"hình xăm", ex:"He has a tattoo on his arm.", cat:"Appearance", level:"Cơ bản"},
+  {w:"dimple", ipa:"/ˈdɪm.pəl/", vi:"lúm đồng tiền", ex:"She has a dimple when she smiles.", cat:"Appearance", level:"Cơ bản"},
+  {w:"mustache", ipa:"/ˈmʌs.tæʃ/", vi:"ria mép", ex:"He grew a mustache last year.", cat:"Appearance", level:"Cơ bản"},
+  {w:"beard", ipa:"/bɪəd/", vi:"râu cằm", ex:"He has a thick beard.", cat:"Appearance", level:"Cơ bản"},
+  {w:"athletic", ipa:"/æθˈlet.ɪk/", vi:"khỏe mạnh, cơ bắp", ex:"He has an athletic body.", cat:"Appearance", level:"Cơ bản"},
+  {w:"petite", ipa:"/pəˈtiːt/", vi:"nhỏ nhắn", ex:"She is petite and graceful.", cat:"Appearance", level:"Cơ bản"},
+  {w:"plump", ipa:"/plʌmp/", vi:"đầy đặn", ex:"The baby has plump little hands.", cat:"Appearance", level:"Cơ bản"},
+  {w:"gorgeous", ipa:"/ˈɡɔː.dʒəs/", vi:"xinh đẹp, tuyệt đẹp", ex:"She looked gorgeous in that dress.", cat:"Appearance", level:"Cơ bản"},
+
+  // ===== CƠ BẢN: Music =====
+  {w:"melody", ipa:"/ˈmel.ə.di/", vi:"giai điệu", ex:"The song has a beautiful melody.", cat:"Music", level:"Cơ bản"},
+  {w:"rhythm", ipa:"/ˈrɪð.əm/", vi:"nhịp điệu", ex:"Dance to the rhythm of the music.", cat:"Music", level:"Cơ bản"},
+  {w:"harmony", ipa:"/ˈhɑː.mə.ni/", vi:"sự hòa âm", ex:"The singers performed in perfect harmony.", cat:"Music", level:"Cơ bản"},
+  {w:"lyrics", ipa:"/ˈlɪr.ɪks/", vi:"lời bài hát", ex:"She wrote the lyrics for the song.", cat:"Music", level:"Cơ bản"},
+  {w:"chorus", ipa:"/ˈkɔː.rəs/", vi:"điệp khúc", ex:"Everyone sang along to the chorus.", cat:"Music", level:"Cơ bản"},
+  {w:"verse", ipa:"/vɜːs/", vi:"đoạn, khổ (bài hát)", ex:"He wrote the first verse of the song.", cat:"Music", level:"Cơ bản"},
+  {w:"tune", ipa:"/tjuːn/", vi:"giai điệu, điệu nhạc", ex:"She hummed a familiar tune.", cat:"Music", level:"Cơ bản"},
+  {w:"beat", ipa:"/biːt/", vi:"nhịp (nhạc)", ex:"The song has a strong beat.", cat:"Music", level:"Cơ bản"},
+  {w:"drum", ipa:"/drʌm/", vi:"trống", ex:"He plays the drums in a band.", cat:"Music", level:"Cơ bản"},
+  {w:"guitar", ipa:"/ɡɪˈtɑːr/", vi:"đàn guitar", ex:"She learned to play the guitar.", cat:"Music", level:"Cơ bản"},
+  {w:"piano", ipa:"/piˈæn.əʊ/", vi:"đàn piano", ex:"He practices piano every day.", cat:"Music", level:"Cơ bản"},
+  {w:"violin", ipa:"/ˌvaɪəˈlɪn/", vi:"đàn vi-ô-lông", ex:"She plays violin in the orchestra.", cat:"Music", level:"Cơ bản"},
+  {w:"flute", ipa:"/fluːt/", vi:"sáo", ex:"He plays the flute beautifully.", cat:"Music", level:"Cơ bản"},
+  {w:"trumpet", ipa:"/ˈtrʌm.pɪt/", vi:"kèn trumpet", ex:"He plays trumpet in the jazz band.", cat:"Music", level:"Cơ bản"},
+  {w:"microphone", ipa:"/ˈmaɪ.krə.fəʊn/", vi:"micro", ex:"She sang into the microphone.", cat:"Music", level:"Cơ bản"},
+  {w:"concert", ipa:"/ˈkɒn.sət/", vi:"buổi hòa nhạc", ex:"We went to a rock concert.", cat:"Music", level:"Cơ bản"},
+  {w:"band", ipa:"/bænd/", vi:"ban nhạc", ex:"He is the lead singer of the band.", cat:"Music", level:"Cơ bản"},
+  {w:"audition", ipa:"/ɔːˈdɪʃ.ən/", vi:"buổi thử giọng", ex:"She nailed her audition for the musical.", cat:"Music", level:"Cơ bản"},
+
+  // ===== TRUNG CẤP: Environmental Issues =====
+  {w:"deforestation", ipa:"/diːˌfɒr.ɪˈsteɪ.ʃən/", vi:"nạn phá rừng", ex:"Deforestation threatens many species.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"greenhouse gas", ipa:"/ˈɡriːn.haʊs ɡæs/", vi:"khí nhà kính", ex:"Greenhouse gases contribute to global warming.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"carbon footprint", ipa:"/ˈkɑː.bən ˈfʊt.prɪnt/", vi:"dấu chân carbon", ex:"Flying increases your carbon footprint.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"emission", ipa:"/ɪˈmɪʃ.ən/", vi:"khí thải", ex:"The factory reduced its emissions.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"biodiversity", ipa:"/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/", vi:"đa dạng sinh học", ex:"The rainforest has rich biodiversity.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"extinction", ipa:"/ɪkˈstɪŋk.ʃən/", vi:"sự tuyệt chủng", ex:"Many species face extinction.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"contamination", ipa:"/kənˌtæm.ɪˈneɪ.ʃən/", vi:"sự ô nhiễm, nhiễm bẩn", ex:"The river suffered from chemical contamination.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"landfill", ipa:"/ˈlænd.fɪl/", vi:"bãi rác", ex:"Most of the waste goes to a landfill.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"recycling", ipa:"/riːˈsaɪ.klɪŋ/", vi:"tái chế", ex:"Recycling helps reduce waste.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"conservation", ipa:"/ˌkɒn.səˈveɪ.ʃən/", vi:"sự bảo tồn", ex:"The park focuses on wildlife conservation.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"endangered", ipa:"/ɪnˈdeɪn.dʒəd/", vi:"có nguy cơ tuyệt chủng", ex:"Tigers are an endangered species.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"overfishing", ipa:"/ˌəʊ.vəˈfɪʃ.ɪŋ/", vi:"đánh bắt cá quá mức", ex:"Overfishing has depleted fish populations.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"desertification", ipa:"/dɪˌzɜː.tɪ.fɪˈkeɪ.ʃən/", vi:"hiện tượng sa mạc hóa", ex:"Desertification affects farming land.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"acid rain", ipa:"/ˈæs.ɪd reɪn/", vi:"mưa axit", ex:"Acid rain damages forests and lakes.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"ozone layer", ipa:"/ˈəʊ.zəʊn ˈleɪ.ər/", vi:"tầng ôzôn", ex:"The ozone layer protects us from UV rays.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"groundwater", ipa:"/ˈɡraʊnd.wɔː.tər/", vi:"nước ngầm", ex:"Groundwater is an important water source.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"erosion", ipa:"/ɪˈrəʊ.ʒən/", vi:"sự xói mòn", ex:"Soil erosion affects crop growth.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"wildfire", ipa:"/ˈwaɪld.faɪər/", vi:"cháy rừng", ex:"The wildfire spread quickly in the dry heat.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"eco-friendly", ipa:"/ˌiː.kəʊˈfrend.li/", vi:"thân thiện với môi trường", ex:"They use eco-friendly packaging.", cat:"Environmental Issues", level:"Trung cấp"},
+  {w:"waste management", ipa:"/weɪst ˈmæn.ɪdʒ.mənt/", vi:"quản lý rác thải", ex:"The city improved its waste management system.", cat:"Environmental Issues", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Marketing & Advertising =====
+  {w:"advertisement", ipa:"/ədˈvɜː.tɪs.mənt/", vi:"quảng cáo", ex:"The advertisement ran on TV every night.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"slogan", ipa:"/ˈsləʊ.ɡən/", vi:"khẩu hiệu", ex:"The brand's slogan is easy to remember.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"target audience", ipa:"/ˈtɑː.ɡɪt ˈɔː.di.əns/", vi:"đối tượng khách hàng mục tiêu", ex:"Know your target audience before advertising.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"sponsorship", ipa:"/ˈspɒn.sə.ʃɪp/", vi:"sự tài trợ", ex:"The event was funded through sponsorship.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"endorsement", ipa:"/ɪnˈdɔːs.mənt/", vi:"sự chứng thực, quảng bá", ex:"The athlete signed an endorsement deal.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"branding", ipa:"/ˈbræn.dɪŋ/", vi:"xây dựng thương hiệu", ex:"Good branding builds customer trust.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"logo", ipa:"/ˈləʊ.ɡəʊ/", vi:"biểu tượng thương hiệu", ex:"The company redesigned its logo.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"commercial", ipa:"/kəˈmɜː.ʃəl/", vi:"quảng cáo truyền hình", ex:"They watched a funny commercial.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"billboard", ipa:"/ˈbɪl.bɔːd/", vi:"biển quảng cáo lớn", ex:"A huge billboard stood by the highway.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"influencer", ipa:"/ˈɪn.flu.ən.sər/", vi:"người có ảnh hưởng trên mạng", ex:"The influencer promoted the new product.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"engagement", ipa:"/ɪnˈɡeɪdʒ.mənt/", vi:"mức độ tương tác", ex:"The post received high engagement.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"impression", ipa:"/ɪmˈpreʃ.ən/", vi:"lượt hiển thị, ấn tượng", ex:"The ad got a million impressions.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"click-through", ipa:"/klɪk θruː/", vi:"tỷ lệ nhấp chuột", ex:"The click-through rate improved this month.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"segment", ipa:"/ˈseɡ.mənt/", vi:"phân khúc thị trường", ex:"They target a younger market segment.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"positioning", ipa:"/pəˈzɪʃ.ən.ɪŋ/", vi:"định vị thương hiệu", ex:"Brand positioning affects customer perception.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"packaging", ipa:"/ˈpæk.ɪ.dʒɪŋ/", vi:"bao bì", ex:"The product has eye-catching packaging.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"jingle", ipa:"/ˈdʒɪŋ.ɡəl/", vi:"đoạn nhạc quảng cáo", ex:"The jingle got stuck in my head.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"banner", ipa:"/ˈbæn.ər/", vi:"biểu ngữ, banner quảng cáo", ex:"The website has a banner ad at the top.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"trend", ipa:"/trend/", vi:"xu hướng", ex:"Social media trends change quickly.", cat:"Marketing & Advertising", level:"Trung cấp"},
+  {w:"loyalty", ipa:"/ˈlɔɪ.əl.ti/", vi:"lòng trung thành của khách hàng", ex:"The store rewards customer loyalty.", cat:"Marketing & Advertising", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Human Resources =====
+  {w:"recruitment", ipa:"/rɪˈkruːt.mənt/", vi:"tuyển dụng", ex:"The company launched a recruitment drive.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"applicant", ipa:"/ˈæp.lɪ.kənt/", vi:"ứng viên xin việc", ex:"Many applicants applied for the position.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"vacancy", ipa:"/ˈveɪ.kən.si/", vi:"vị trí tuyển dụng còn trống", ex:"There's a job vacancy in the marketing team.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"probation", ipa:"/prəˈbeɪ.ʃən/", vi:"thời gian thử việc", ex:"New employees have a three-month probation.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"benefits", ipa:"/ˈben.ɪ.fɪts/", vi:"phúc lợi", ex:"The job offers great health benefits.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"compensation", ipa:"/ˌkɒm.pənˈseɪ.ʃən/", vi:"tiền lương, bồi thường", ex:"Employees receive fair compensation.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"termination", ipa:"/ˌtɜː.mɪˈneɪ.ʃən/", vi:"sự chấm dứt hợp đồng, sa thải", ex:"His termination came as a shock.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"retention", ipa:"/rɪˈten.ʃən/", vi:"sự giữ chân nhân viên", ex:"The company focuses on employee retention.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"inclusion", ipa:"/ɪnˈkluː.ʒən/", vi:"sự hòa nhập, bao gồm", ex:"The firm promotes diversity and inclusion.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"orientation", ipa:"/ˌɔː.ri.enˈteɪ.ʃən/", vi:"định hướng, đào tạo ban đầu", ex:"New hires attend an orientation session.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"payroll", ipa:"/ˈpeɪ.rəʊl/", vi:"bảng lương", ex:"The payroll is processed monthly.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"overtime", ipa:"/ˈəʊ.və.taɪm/", vi:"làm thêm giờ", ex:"He worked overtime to finish the project.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"employment", ipa:"/ɪmˈplɔɪ.mənt/", vi:"việc làm, tuyển dụng", ex:"The contract outlines terms of employment.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"performance review", ipa:"/pəˈfɔː.məns rɪˈvjuː/", vi:"đánh giá hiệu suất công việc", ex:"She received a positive performance review.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"grievance", ipa:"/ˈɡriː.vəns/", vi:"khiếu nại", ex:"The employee filed a grievance.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"severance", ipa:"/ˈsev.ər.əns/", vi:"trợ cấp thôi việc", ex:"He received a severance package.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"absenteeism", ipa:"/ˌæb.sənˈtiː.ɪ.zəm/", vi:"tình trạng vắng mặt tại nơi làm", ex:"Absenteeism affects productivity.", cat:"Human Resources", level:"Trung cấp"},
+  {w:"turnover", ipa:"/ˈtɜːnˌəʊ.vər/", vi:"tỷ lệ nghỉ việc, doanh thu", ex:"The company has a high staff turnover.", cat:"Human Resources", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Real Estate =====
+  {w:"property", ipa:"/ˈprɒp.ə.ti/", vi:"bất động sản, tài sản", ex:"They own several properties in the city.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"lease", ipa:"/liːs/", vi:"hợp đồng thuê", ex:"They signed a two-year lease.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"deed", ipa:"/diːd/", vi:"giấy chứng nhận quyền sở hữu", ex:"The deed was transferred to the new owner.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"valuation", ipa:"/ˌvæl.juˈeɪ.ʃən/", vi:"định giá", ex:"The house valuation was higher than expected.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"broker", ipa:"/ˈbrəʊ.kər/", vi:"môi giới", ex:"The real estate broker showed us the house.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"occupant", ipa:"/ˈɒk.jə.pənt/", vi:"người ở, người thuê", ex:"The current occupant will move out next month.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"down payment", ipa:"/daʊn ˈpeɪ.mənt/", vi:"tiền đặt cọc ban đầu", ex:"They saved for a down payment on the house.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"premises", ipa:"/ˈprem.ɪ.sɪz/", vi:"khuôn viên, cơ sở", ex:"Smoking is not allowed on the premises.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"zoning", ipa:"/ˈzəʊ.nɪŋ/", vi:"quy hoạch phân khu", ex:"The land is zoned for residential use.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"condominium", ipa:"/ˌkɒn.dəˈmɪn.i.əm/", vi:"căn hộ chung cư sở hữu riêng", ex:"They bought a condominium downtown.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"foreclosure", ipa:"/fɔːˈkləʊ.ʒər/", vi:"tịch thu tài sản thế chấp", ex:"The bank started foreclosure on the house.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"listing", ipa:"/ˈlɪs.tɪŋ/", vi:"tin rao bán, cho thuê", ex:"The agent posted a new listing online.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"closing", ipa:"/ˈkləʊ.zɪŋ/", vi:"hoàn tất giao dịch nhà đất", ex:"The closing is scheduled for next week.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"escrow", ipa:"/ɪˈskrəʊ/", vi:"tài khoản ký quỹ", ex:"The deposit is held in escrow.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"real estate agent", ipa:"/rɪəl ɪˈsteɪt ˈeɪ.dʒənt/", vi:"đại lý bất động sản", ex:"A real estate agent helped them find a home.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"square footage", ipa:"/skweər ˈfʊt.ɪdʒ/", vi:"diện tích theo feet vuông", ex:"The apartment has 800 square feet of footage.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"remodel", ipa:"/riːˈmɒd.əl/", vi:"cải tạo lại", ex:"They plan to remodel the kitchen.", cat:"Real Estate", level:"Trung cấp"},
+  {w:"vacant", ipa:"/ˈveɪ.kənt/", vi:"bỏ trống, chưa có người ở", ex:"The building has several vacant units.", cat:"Real Estate", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Insurance =====
+  {w:"premium", ipa:"/ˈpriː.mi.əm/", vi:"phí bảo hiểm", ex:"She pays a monthly insurance premium.", cat:"Insurance", level:"Trung cấp"},
+  {w:"policyholder", ipa:"/ˈpɒl.ə.siˌhəʊl.dər/", vi:"người mua bảo hiểm", ex:"The policyholder filed a claim.", cat:"Insurance", level:"Trung cấp"},
+  {w:"claim", ipa:"/kleɪm/", vi:"yêu cầu bồi thường", ex:"He submitted an insurance claim.", cat:"Insurance", level:"Trung cấp"},
+  {w:"deductible", ipa:"/dɪˈdʌk.tə.bəl/", vi:"mức khấu trừ", ex:"The deductible is $500 for this plan.", cat:"Insurance", level:"Trung cấp"},
+  {w:"beneficiary", ipa:"/ˌben.ɪˈfɪʃ.ər.i/", vi:"người thụ hưởng", ex:"She named her son as the beneficiary.", cat:"Insurance", level:"Trung cấp"},
+  {w:"underwriter", ipa:"/ˈʌn.dər.raɪ.tər/", vi:"người thẩm định bảo hiểm", ex:"The underwriter assessed the risk.", cat:"Insurance", level:"Trung cấp"},
+  {w:"indemnity", ipa:"/ɪnˈdem.nə.ti/", vi:"khoản bồi thường", ex:"The company paid an indemnity for damages.", cat:"Insurance", level:"Trung cấp"},
+  {w:"actuary", ipa:"/ˈæk.tʃu.ər.i/", vi:"chuyên viên tính toán bảo hiểm", ex:"The actuary calculated the risk rates.", cat:"Insurance", level:"Trung cấp"},
+  {w:"exclusion", ipa:"/ɪkˈskluː.ʒən/", vi:"điều khoản loại trừ", ex:"Flood damage is an exclusion in this policy.", cat:"Insurance", level:"Trung cấp"},
+  {w:"reimbursement", ipa:"/ˌriː.ɪmˈbɜːs.mənt/", vi:"sự hoàn tiền", ex:"She requested reimbursement for medical costs.", cat:"Insurance", level:"Trung cấp"},
+  {w:"risk", ipa:"/rɪsk/", vi:"rủi ro", ex:"Insurance helps protect against financial risk.", cat:"Insurance", level:"Trung cấp"},
+  {w:"insurer", ipa:"/ɪnˈʃʊə.rər/", vi:"công ty bảo hiểm", ex:"The insurer approved her claim quickly.", cat:"Insurance", level:"Trung cấp"},
+  {w:"co-payment", ipa:"/ˈkəʊˌpeɪ.mənt/", vi:"khoản đồng chi trả", ex:"Patients pay a small co-payment per visit.", cat:"Insurance", level:"Trung cấp"},
+  {w:"renewal", ipa:"/rɪˈnjuː.əl/", vi:"sự gia hạn hợp đồng", ex:"Her policy is due for renewal next month.", cat:"Insurance", level:"Trung cấp"},
+  {w:"claimant", ipa:"/ˈkleɪ.mənt/", vi:"người yêu cầu bồi thường", ex:"The claimant provided evidence of the accident.", cat:"Insurance", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Travel & Tourism =====
+  {w:"backpacking", ipa:"/ˈbæk.pæk.ɪŋ/", vi:"du lịch bụi", ex:"They went backpacking across Europe.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"sightseeing", ipa:"/ˈsaɪtˌsiː.ɪŋ/", vi:"tham quan, ngắm cảnh", ex:"We spent the day sightseeing in Paris.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"excursion", ipa:"/ɪkˈskɜː.ʃən/", vi:"chuyến đi ngắn, chuyến tham quan", ex:"They went on a boat excursion.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"guided tour", ipa:"/ˈɡaɪ.dɪd tʊər/", vi:"tour có hướng dẫn viên", ex:"We joined a guided tour of the castle.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"layover", ipa:"/ˈleɪˌəʊ.vər/", vi:"thời gian dừng chân giữa chuyến bay", ex:"We had a five-hour layover in Tokyo.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"customs", ipa:"/ˈkʌs.təmz/", vi:"hải quan", ex:"They went through customs at the airport.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"visa", ipa:"/ˈviː.zə/", vi:"thị thực", ex:"She applied for a tourist visa.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"currency exchange", ipa:"/ˈkʌr.ən.si ɪksˈtʃeɪndʒ/", vi:"đổi tiền tệ", ex:"We exchanged money at a currency exchange booth.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"accommodation", ipa:"/əˌkɒm.əˈdeɪ.ʃən/", vi:"chỗ ở", ex:"The tour includes accommodation and meals.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"hostel", ipa:"/ˈhɒs.təl/", vi:"nhà nghỉ tập thể giá rẻ", ex:"We stayed at a hostel to save money.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"resort", ipa:"/rɪˈzɔːt/", vi:"khu nghỉ dưỡng", ex:"They spent their honeymoon at a beach resort.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"all-inclusive", ipa:"/ɔːl ɪnˈkluː.sɪv/", vi:"trọn gói", ex:"We booked an all-inclusive vacation package.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"boarding pass", ipa:"/ˈbɔː.dɪŋ pɑːs/", vi:"thẻ lên máy bay", ex:"Show your boarding pass at the gate.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"jet lag", ipa:"/dʒet læɡ/", vi:"hội chứng lệch múi giờ", ex:"He felt jet lag after the long flight.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"tour guide", ipa:"/tʊər ɡaɪd/", vi:"hướng dẫn viên du lịch", ex:"The tour guide explained the history of the site.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"cruise", ipa:"/kruːz/", vi:"du thuyền, chuyến du ngoạn biển", ex:"They took a cruise around the Caribbean.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"expedition", ipa:"/ˌek.spəˈdɪʃ.ən/", vi:"chuyến thám hiểm", ex:"They joined an expedition to the Arctic.", cat:"Travel & Tourism", level:"Trung cấp"},
+  {w:"checkpoint", ipa:"/ˈtʃek.pɔɪnt/", vi:"trạm kiểm soát", ex:"The bus stopped at a security checkpoint.", cat:"Travel & Tourism", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Cooking Techniques & Cuisine =====
+  {w:"marinate", ipa:"/ˈmær.ɪ.neɪt/", vi:"ướp gia vị", ex:"Marinate the chicken overnight.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"simmer", ipa:"/ˈsɪm.ər/", vi:"ninh, hầm nhỏ lửa", ex:"Let the sauce simmer for 20 minutes.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"steam", ipa:"/stiːm/", vi:"hấp", ex:"Steam the vegetables until tender.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"grill", ipa:"/ɡrɪl/", vi:"nướng vỉ", ex:"They grilled fish for dinner.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"roast", ipa:"/rəʊst/", vi:"quay, nướng lò", ex:"She roasted a chicken for Sunday lunch.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"bake", ipa:"/beɪk/", vi:"nướng bánh", ex:"She baked a chocolate cake.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"garnish", ipa:"/ˈɡɑː.nɪʃ/", vi:"trang trí món ăn", ex:"Garnish the dish with fresh herbs.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"season", ipa:"/ˈsiː.zən/", vi:"nêm nếm gia vị", ex:"Season the soup with salt and pepper.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"blend", ipa:"/blend/", vi:"trộn, xay nhuyễn", ex:"Blend the fruits into a smoothie.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"ferment", ipa:"/fəˈment/", vi:"lên men", ex:"The cabbage is fermented to make kimchi.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"cuisine", ipa:"/kwɪˈziːn/", vi:"nền ẩm thực", ex:"She loves French cuisine.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"appetite", ipa:"/ˈæp.ɪ.taɪt/", vi:"sự thèm ăn", ex:"Exercise can increase your appetite.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"texture", ipa:"/ˈteks.tʃər/", vi:"kết cấu món ăn", ex:"The cake has a soft texture.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"aroma", ipa:"/əˈrəʊ.mə/", vi:"hương thơm", ex:"The aroma of fresh bread filled the kitchen.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"savory", ipa:"/ˈseɪ.vər.i/", vi:"có vị mặn, đậm đà", ex:"She prefers savory snacks over sweet ones.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"bland", ipa:"/blænd/", vi:"nhạt nhẽo", ex:"The soup tasted a bit bland.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"spicy", ipa:"/ˈspaɪ.si/", vi:"cay", ex:"He loves spicy Thai food.", cat:"Cooking Techniques", level:"Trung cấp"},
+  {w:"staple food", ipa:"/ˈsteɪ.pəl fuːd/", vi:"thực phẩm chính, lương thực chủ yếu", ex:"Rice is a staple food in many Asian countries.", cat:"Cooking Techniques", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Sports & Fitness =====
+  {w:"warm-up", ipa:"/ˈwɔːm.ʌp/", vi:"khởi động", ex:"Do a warm-up before exercising.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"stretch", ipa:"/stretʃ/", vi:"giãn cơ, kéo giãn", ex:"She stretched before her run.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"cardio", ipa:"/ˈkɑː.di.əʊ/", vi:"bài tập tim mạch", ex:"Running is a great form of cardio.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"stamina", ipa:"/ˈstæm.ɪ.nə/", vi:"sức bền, thể lực dẻo dai", ex:"Marathon runners need great stamina.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"flexibility", ipa:"/ˌflek.sɪˈbɪl.ə.ti/", vi:"sự linh hoạt, dẻo dai", ex:"Yoga improves flexibility.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"physique", ipa:"/fɪˈziːk/", vi:"vóc dáng, thể hình", ex:"He has an athletic physique.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"workout", ipa:"/ˈwɜːk.aʊt/", vi:"buổi tập luyện", ex:"She does a workout every morning.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"repetition", ipa:"/ˌrep.ɪˈtɪʃ.ən/", vi:"số lần lặp lại khi tập luyện", ex:"Do ten repetitions of this exercise.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"aerobic", ipa:"/eəˈrəʊ.bɪk/", vi:"thuộc hiếu khí", ex:"Swimming is a good aerobic exercise.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"anaerobic", ipa:"/ˌæn.eəˈrəʊ.bɪk/", vi:"thuộc kỵ khí", ex:"Weightlifting is an anaerobic activity.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"sprain", ipa:"/spreɪn/", vi:"bong gân", ex:"He sprained his ankle playing basketball.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"tournament", ipa:"/ˈtʊə.nə.mənt/", vi:"giải đấu", ex:"The tennis tournament starts next week.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"medal", ipa:"/ˈmed.əl/", vi:"huy chương", ex:"She won a gold medal in swimming.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"qualify", ipa:"/ˈkwɒl.ɪ.faɪ/", vi:"đủ điều kiện, giành quyền tham dự", ex:"The team qualified for the finals.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"defeat", ipa:"/dɪˈfiːt/", vi:"đánh bại, thất bại", ex:"They suffered a narrow defeat.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"victory", ipa:"/ˈvɪk.tər.i/", vi:"chiến thắng", ex:"The team celebrated their victory.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"draw", ipa:"/drɔː/", vi:"trận hòa", ex:"The match ended in a draw.", cat:"Sports & Fitness", level:"Trung cấp"},
+  {w:"substitute", ipa:"/ˈsʌb.stɪ.tjuːt/", vi:"cầu thủ dự bị, thay thế", ex:"The coach brought on a substitute.", cat:"Sports & Fitness", level:"Trung cấp"},
+
+  // ===== TRUNG CẤP: Relationships & Social Life =====
+  {w:"acquaintance", ipa:"/əˈkweɪn.təns/", vi:"người quen", ex:"He's just an acquaintance, not a close friend.", cat:"Relationships", level:"Trung cấp"},
+  {w:"companion", ipa:"/kəmˈpæn.jən/", vi:"người bạn đồng hành", ex:"The dog is her loyal companion.", cat:"Relationships", level:"Trung cấp"},
+  {w:"bond", ipa:"/bɒnd/", vi:"mối liên kết, sự gắn bó", ex:"They share a strong bond as siblings.", cat:"Relationships", level:"Trung cấp"},
+  {w:"trust", ipa:"/trʌst/", vi:"sự tin tưởng", ex:"Trust is essential in any relationship.", cat:"Relationships", level:"Trung cấp"},
+  {w:"affection", ipa:"/əˈfek.ʃən/", vi:"tình cảm yêu mến", ex:"She showed great affection for her family.", cat:"Relationships", level:"Trung cấp"},
+  {w:"commitment", ipa:"/kəˈmɪt.mənt/", vi:"sự cam kết", ex:"Marriage requires commitment.", cat:"Relationships", level:"Trung cấp"},
+  {w:"breakup", ipa:"/ˈbreɪk.ʌp/", vi:"sự chia tay", ex:"The breakup was difficult for both of them.", cat:"Relationships", level:"Trung cấp"},
+  {w:"reconcile", ipa:"/ˈrek.ən.saɪl/", vi:"hòa giải, làm lành", ex:"They reconciled after months of arguing.", cat:"Relationships", level:"Trung cấp"},
+  {w:"intimacy", ipa:"/ˈɪn.tɪ.mə.si/", vi:"sự thân mật, gần gũi", ex:"Good communication builds intimacy.", cat:"Relationships", level:"Trung cấp"},
+  {w:"rivalry", ipa:"/ˈraɪ.vəl.ri/", vi:"sự ganh đua", ex:"There's friendly rivalry between the two teams.", cat:"Relationships", level:"Trung cấp"},
+  {w:"camaraderie", ipa:"/ˌkæm.əˈrɑː.dər.i/", vi:"tình đồng đội, tình bạn thân thiết", ex:"There's great camaraderie among the coworkers.", cat:"Relationships", level:"Trung cấp"},
+  {w:"gossip", ipa:"/ˈɡɒs.ɪp/", vi:"tin đồn, nói chuyện phiếm", ex:"She doesn't like to gossip about others.", cat:"Relationships", level:"Trung cấp"},
+  {w:"sociable", ipa:"/ˈsəʊ.ʃə.bəl/", vi:"hòa đồng, thích giao tiếp", ex:"He is very sociable at parties.", cat:"Relationships", level:"Trung cấp"},
+  {w:"introvert", ipa:"/ˈɪn.trə.vɜːt/", vi:"người hướng nội", ex:"As an introvert, she prefers quiet evenings.", cat:"Relationships", level:"Trung cấp"},
+  {w:"extrovert", ipa:"/ˈek.strə.vɜːt/", vi:"người hướng ngoại", ex:"He's an extrovert who loves meeting new people.", cat:"Relationships", level:"Trung cấp"},
+  {w:"bonding", ipa:"/ˈbɒn.dɪŋ/", vi:"sự gắn kết", ex:"The trip was great for family bonding.", cat:"Relationships", level:"Trung cấp"},
+  {w:"estranged", ipa:"/ɪˈstreɪndʒd/", vi:"xa cách, ly thân", ex:"He is estranged from his brother.", cat:"Relationships", level:"Trung cấp"},
+  {w:"reunion", ipa:"/riːˈjuː.ni.ən/", vi:"cuộc đoàn tụ, họp mặt", ex:"They had a family reunion last summer.", cat:"Relationships", level:"Trung cấp"},
+
+  // ===== NÂNG CAO: Medicine & Anatomy =====
+  {w:"diagnosis", ipa:"/ˌdaɪ.əɡˈnəʊ.sɪs/", vi:"chẩn đoán", ex:"The doctor confirmed the diagnosis.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"prognosis", ipa:"/prɒɡˈnəʊ.sɪs/", vi:"tiên lượng bệnh", ex:"The prognosis for recovery is good.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"chronic", ipa:"/ˈkrɒn.ɪk/", vi:"mãn tính", ex:"She has a chronic illness.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"acute", ipa:"/əˈkjuːt/", vi:"cấp tính", ex:"He experienced acute chest pain.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"immune system", ipa:"/ɪˈmjuːn ˈsɪs.təm/", vi:"hệ miễn dịch", ex:"Vitamin C boosts the immune system.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"antibody", ipa:"/ˈæn.tiˌbɒd.i/", vi:"kháng thể", ex:"The vaccine helps the body produce antibodies.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"hormone", ipa:"/ˈhɔː.məʊn/", vi:"hoóc-môn", ex:"Stress affects hormone levels.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"tissue", ipa:"/ˈtɪʃ.uː/", vi:"mô cơ thể", ex:"The wound damaged the surrounding tissue.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"ligament", ipa:"/ˈlɪɡ.ə.mənt/", vi:"dây chằng", ex:"He tore a ligament in his knee.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"tendon", ipa:"/ˈten.dən/", vi:"gân", ex:"The tendon connects muscle to bone.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"cardiovascular", ipa:"/ˌkɑː.di.əʊˈvæs.kjə.lər/", vi:"thuộc tim mạch", ex:"Exercise improves cardiovascular health.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"respiratory", ipa:"/rɪˈspɪr.ə.tər.i/", vi:"thuộc hô hấp", ex:"She has a respiratory infection.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"gastrointestinal", ipa:"/ˌɡæs.trəʊ.ɪnˈtes.tɪ.nəl/", vi:"thuộc tiêu hóa", ex:"He suffers from gastrointestinal issues.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"neurological", ipa:"/ˌnjʊə.rəˈlɒdʒ.ɪ.kəl/", vi:"thuộc thần kinh", ex:"The patient underwent a neurological exam.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"metabolism", ipa:"/məˈtæb.əl.ɪ.zəm/", vi:"sự trao đổi chất", ex:"Exercise can boost your metabolism.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"inflammation", ipa:"/ˌɪn.fləˈmeɪ.ʃən/", vi:"tình trạng viêm", ex:"The injury caused inflammation.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"sedative", ipa:"/ˈsed.ə.tɪv/", vi:"thuốc an thần", ex:"The doctor prescribed a mild sedative.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"anesthesia", ipa:"/ˌæn.əsˈθiː.ʒə/", vi:"gây mê", ex:"The surgery was done under general anesthesia.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"biopsy", ipa:"/ˈbaɪ.ɒp.si/", vi:"sinh thiết", ex:"The doctor ordered a biopsy.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+  {w:"remission", ipa:"/rɪˈmɪʃ.ən/", vi:"sự thuyên giảm bệnh", ex:"Her cancer is now in remission.", cat:"Medicine & Anatomy", level:"Nâng cao"},
+
+  // ===== NÂNG CAO: Engineering & Construction =====
+  {w:"blueprint", ipa:"/ˈbluː.prɪnt/", vi:"bản thiết kế", ex:"The engineer reviewed the blueprint.", cat:"Engineering", level:"Nâng cao"},
+  {w:"scaffolding", ipa:"/ˈskæf.əl.dɪŋ/", vi:"giàn giáo", ex:"Workers set up scaffolding around the building.", cat:"Engineering", level:"Nâng cao"},
+  {w:"foundation", ipa:"/faʊnˈdeɪ.ʃən/", vi:"nền móng", ex:"The foundation must be strong.", cat:"Engineering", level:"Nâng cao"},
+  {w:"girder", ipa:"/ˈɡɜː.dər/", vi:"dầm thép", ex:"Steel girders support the bridge.", cat:"Engineering", level:"Nâng cao"},
+  {w:"cement", ipa:"/sɪˈment/", vi:"xi măng", ex:"They mixed cement for the wall.", cat:"Engineering", level:"Nâng cao"},
+  {w:"structural", ipa:"/ˈstrʌk.tʃər.əl/", vi:"thuộc kết cấu", ex:"The building has structural damage.", cat:"Engineering", level:"Nâng cao"},
+  {w:"load-bearing", ipa:"/ləʊd ˈbeə.rɪŋ/", vi:"chịu lực", ex:"Don't remove that load-bearing wall.", cat:"Engineering", level:"Nâng cao"},
+  {w:"prototype", ipa:"/ˈprəʊ.tə.taɪp/", vi:"nguyên mẫu, mẫu thử", ex:"They built a prototype of the machine.", cat:"Engineering", level:"Nâng cao"},
+  {w:"machinery", ipa:"/məˈʃiː.nər.i/", vi:"máy móc", ex:"The factory uses heavy machinery.", cat:"Engineering", level:"Nâng cao"},
+  {w:"hydraulic", ipa:"/haɪˈdrɔː.lɪk/", vi:"thủy lực", ex:"The crane uses a hydraulic system.", cat:"Engineering", level:"Nâng cao"},
+  {w:"mechanism", ipa:"/ˈmek.ə.nɪ.zəm/", vi:"cơ chế", ex:"The lock has a complex mechanism.", cat:"Engineering", level:"Nâng cao"},
+  {w:"assembly", ipa:"/əˈsem.bli/", vi:"sự lắp ráp", ex:"The car goes through an assembly line.", cat:"Engineering", level:"Nâng cao"},
+  {w:"calibrate", ipa:"/ˈkæl.ɪ.breɪt/", vi:"hiệu chỉnh", ex:"Engineers calibrated the sensors.", cat:"Engineering", level:"Nâng cao"},
+  {w:"fabricate", ipa:"/ˈfæb.rɪ.keɪt/", vi:"chế tạo, gia công", ex:"The parts are fabricated in a factory.", cat:"Engineering", level:"Nâng cao"},
+  {w:"insulation", ipa:"/ˌɪn.sjəˈleɪ.ʃən/", vi:"vật liệu cách nhiệt", ex:"Good insulation keeps the house warm.", cat:"Engineering", level:"Nâng cao"},
+  {w:"ventilation", ipa:"/ˌven.tɪˈleɪ.ʃən/", vi:"hệ thống thông gió", ex:"The room needs better ventilation.", cat:"Engineering", level:"Nâng cao"},
+  {w:"durability", ipa:"/ˌdjʊə.rəˈbɪl.ə.ti/", vi:"độ bền", ex:"The material is known for its durability.", cat:"Engineering", level:"Nâng cao"},
+  {w:"tolerance", ipa:"/ˈtɒl.ər.əns/", vi:"dung sai kỹ thuật", ex:"The parts are made to a tight tolerance.", cat:"Engineering", level:"Nâng cao"},
+
+  // ===== NÂNG CAO: Environmental Science =====
+  {w:"sustainability", ipa:"/səˌsteɪ.nəˈbɪl.ə.ti/", vi:"tính bền vững", ex:"Sustainability is central to their business model.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"carbon neutral", ipa:"/ˈkɑː.bən ˈnjuː.trəl/", vi:"trung hòa carbon", ex:"The company aims to be carbon neutral by 2030.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"fossil fuel", ipa:"/ˈfɒs.əl fjuːəl/", vi:"nhiên liệu hóa thạch", ex:"Fossil fuels contribute to air pollution.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"photosynthesis", ipa:"/ˌfəʊ.təʊˈsɪn.θə.sɪs/", vi:"quang hợp", ex:"Plants produce energy through photosynthesis.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"greenhouse effect", ipa:"/ˈɡriːn.haʊs ɪˈfekt/", vi:"hiệu ứng nhà kính", ex:"The greenhouse effect causes global warming.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"mitigation", ipa:"/ˌmɪt.ɪˈɡeɪ.ʃən/", vi:"sự giảm nhẹ tác động", ex:"Climate mitigation requires global cooperation.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"adaptation", ipa:"/ˌæd.æpˈteɪ.ʃən/", vi:"sự thích nghi", ex:"Species adaptation takes many generations.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"biosphere", ipa:"/ˈbaɪ.əʊ.sfɪər/", vi:"sinh quyển", ex:"The biosphere includes all living organisms.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"permafrost", ipa:"/ˈpɜː.mə.frɒst/", vi:"lớp băng vĩnh cửu", ex:"Melting permafrost releases methane.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"glacier", ipa:"/ˈɡlæs.i.ər/", vi:"sông băng", ex:"The glacier has shrunk significantly.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"sea level rise", ipa:"/siː ˈlev.əl raɪz/", vi:"mực nước biển dâng", ex:"Sea level rise threatens coastal cities.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"methane", ipa:"/ˈmiː.θeɪn/", vi:"khí mê-tan", ex:"Cattle farming produces methane emissions.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"particulate", ipa:"/pɑːˈtɪk.jə.lət/", vi:"hạt bụi mịn", ex:"Particulate matter harms air quality.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"toxin", ipa:"/ˈtɒk.sɪn/", vi:"độc tố", ex:"The chemical released harmful toxins.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"bioaccumulation", ipa:"/ˌbaɪ.əʊ.əˌkjuː.mjəˈleɪ.ʃən/", vi:"sự tích lũy sinh học", ex:"Bioaccumulation of mercury affects fish.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"watershed", ipa:"/ˈwɔː.tə.ʃed/", vi:"lưu vực sông", ex:"The watershed supplies water to the region.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"aquifer", ipa:"/ˈæk.wɪ.fər/", vi:"tầng chứa nước ngầm", ex:"The aquifer provides drinking water.", cat:"Environmental Science", level:"Nâng cao"},
+  {w:"runoff", ipa:"/ˈrʌn.ɒf/", vi:"nước chảy tràn", ex:"Agricultural runoff pollutes the river.", cat:"Environmental Science", level:"Nâng cao"},
+
+  // ===== NÂNG CAO: International Relations =====
+  {w:"diplomacy", ipa:"/dɪˈpləʊ.mə.si/", vi:"ngoại giao", ex:"Diplomacy helped avoid the conflict.", cat:"International Relations", level:"Nâng cao"},
+  {w:"treaty", ipa:"/ˈtriː.ti/", vi:"hiệp ước", ex:"The two countries signed a peace treaty.", cat:"International Relations", level:"Nâng cao"},
+  {w:"alliance", ipa:"/əˈlaɪ.əns/", vi:"liên minh", ex:"The nations formed a military alliance.", cat:"International Relations", level:"Nâng cao"},
+  {w:"sanction", ipa:"/ˈsæŋk.ʃən/", vi:"lệnh trừng phạt", ex:"The UN imposed sanctions on the country.", cat:"International Relations", level:"Nâng cao"},
+  {w:"embargo", ipa:"/ɪmˈbɑː.ɡəʊ/", vi:"lệnh cấm vận", ex:"The trade embargo hurt the economy.", cat:"International Relations", level:"Nâng cao"},
+  {w:"negotiation", ipa:"/nɪˌɡəʊ.ʃiˈeɪ.ʃən/", vi:"đàm phán", ex:"Peace negotiations continued for months.", cat:"International Relations", level:"Nâng cao"},
+  {w:"summit", ipa:"/ˈsʌm.ɪt/", vi:"hội nghị thượng đỉnh", ex:"World leaders met at the climate summit.", cat:"International Relations", level:"Nâng cao"},
+  {w:"ambassador", ipa:"/æmˈbæs.ə.dər/", vi:"đại sứ", ex:"The ambassador represented her country abroad.", cat:"International Relations", level:"Nâng cao"},
+  {w:"foreign policy", ipa:"/ˈfɒr.ən ˈpɒl.ə.si/", vi:"chính sách đối ngoại", ex:"The government revised its foreign policy.", cat:"International Relations", level:"Nâng cao"},
+  {w:"humanitarian", ipa:"/hjuːˌmæn.ɪˈteə.ri.ən/", vi:"thuộc về nhân đạo", ex:"They sent humanitarian aid to the region.", cat:"International Relations", level:"Nâng cao"},
+  {w:"ceasefire", ipa:"/ˈsiːs.faɪər/", vi:"lệnh ngừng bắn", ex:"Both sides agreed to a ceasefire.", cat:"International Relations", level:"Nâng cao"},
+  {w:"geopolitics", ipa:"/ˌdʒiː.əʊˈpɒl.ə.tɪks/", vi:"địa chính trị", ex:"The conflict reshaped regional geopolitics.", cat:"International Relations", level:"Nâng cao"},
+  {w:"superpower", ipa:"/ˈsuː.pəˌpaʊ.ər/", vi:"siêu cường quốc", ex:"The two superpowers competed for influence.", cat:"International Relations", level:"Nâng cao"},
+  {w:"bilateral", ipa:"/baɪˈlæt.ər.əl/", vi:"song phương", ex:"They signed a bilateral trade agreement.", cat:"International Relations", level:"Nâng cao"},
+  {w:"multilateral", ipa:"/ˌmʌl.tiˈlæt.ər.əl/", vi:"đa phương", ex:"The multilateral talks included ten countries.", cat:"International Relations", level:"Nâng cao"},
+  {w:"intervention", ipa:"/ˌɪn.təˈven.ʃən/", vi:"sự can thiệp", ex:"Military intervention was widely debated.", cat:"International Relations", level:"Nâng cao"},
+  {w:"refugee", ipa:"/ˌref.juˈdʒiː/", vi:"người tị nạn", ex:"The country welcomed thousands of refugees.", cat:"International Relations", level:"Nâng cao"},
+  {w:"asylum", ipa:"/əˈsaɪ.ləm/", vi:"sự tị nạn, nơi lánh nạn", ex:"She sought asylum in a neighboring country.", cat:"International Relations", level:"Nâng cao"},
+
+  // ===== NÂNG CAO: Literature & Rhetoric =====
+  {w:"metaphor", ipa:"/ˈmet.ə.fər/", vi:"phép ẩn dụ", ex:"\"Time is money\" is a common metaphor.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"simile", ipa:"/ˈsɪm.ɪ.li/", vi:"phép so sánh", ex:"\"As brave as a lion\" is a simile.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"symbolism", ipa:"/ˈsɪm.bəl.ɪ.zəm/", vi:"tính biểu tượng", ex:"The novel is rich in symbolism.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"irony", ipa:"/ˈaɪə.rə.ni/", vi:"sự mỉa mai, trớ trêu", ex:"It was ironic that the fire station burned down.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"allegory", ipa:"/ˈæl.ə.ɡər.i/", vi:"truyện ngụ ngôn, phúng dụ", ex:"The story is an allegory for greed.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"protagonist", ipa:"/prəʊˈtæɡ.ən.ɪst/", vi:"nhân vật chính", ex:"The protagonist faces many challenges.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"antagonist", ipa:"/ænˈtæɡ.ən.ɪst/", vi:"nhân vật phản diện", ex:"The antagonist tries to stop the hero.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"narrative", ipa:"/ˈnær.ə.tɪv/", vi:"mạch truyện, câu chuyện", ex:"The film has a nonlinear narrative.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"foreshadowing", ipa:"/fɔːˈʃæd.əʊ.ɪŋ/", vi:"sự báo trước trong truyện", ex:"The author uses foreshadowing skillfully.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"tone", ipa:"/təʊn/", vi:"giọng điệu văn bản", ex:"The poem has a melancholic tone.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"motif", ipa:"/məʊˈtiːf/", vi:"mô-típ, chủ đề lặp lại", ex:"Loss is a recurring motif in her work.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"satire", ipa:"/ˈsæt.aɪər/", vi:"trào phúng, châm biếm", ex:"The novel is a satire of modern politics.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"hyperbole", ipa:"/haɪˈpɜː.bəl.i/", vi:"phép ngoa dụ, phóng đại", ex:"\"I've told you a million times\" is hyperbole.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"personification", ipa:"/pəˌsɒn.ɪ.fɪˈkeɪ.ʃən/", vi:"phép nhân hóa", ex:"The wind whispering is personification.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"allusion", ipa:"/əˈluː.ʒən/", vi:"điển tích, sự ám chỉ", ex:"The poem makes an allusion to Greek myths.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"climax", ipa:"/ˈklaɪ.mæks/", vi:"đỉnh điểm câu chuyện", ex:"The story reaches its climax in chapter ten.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"denouement", ipa:"/deɪˈnuː.mɒ̃/", vi:"phần kết thúc câu chuyện", ex:"The denouement resolves all the conflicts.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+  {w:"rhetoric", ipa:"/ˈret.ər.ɪk/", vi:"nghệ thuật hùng biện", ex:"His speech was full of persuasive rhetoric.", cat:"Literature & Rhetoric", level:"Nâng cao"},
+
+  // ===== NÂNG CAO: Astronomy & Physics =====
+  {w:"galaxy", ipa:"/ˈɡæl.ək.si/", vi:"thiên hà", ex:"The Milky Way is our home galaxy.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"orbit", ipa:"/ˈɔː.bɪt/", vi:"quỹ đạo", ex:"The Earth orbits the sun.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"asteroid", ipa:"/ˈæs.tər.ɔɪd/", vi:"tiểu hành tinh", ex:"An asteroid passed near Earth.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"comet", ipa:"/ˈkɒm.ɪt/", vi:"sao chổi", ex:"The comet was visible in the night sky.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"supernova", ipa:"/ˌsuː.pəˈnəʊ.və/", vi:"siêu tân tinh", ex:"The supernova was the brightest object in the sky.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"black hole", ipa:"/blæk həʊl/", vi:"hố đen", ex:"Nothing can escape a black hole's gravity.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"telescope", ipa:"/ˈtel.ɪ.skəʊp/", vi:"kính thiên văn", ex:"They observed the stars through a telescope.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"satellite", ipa:"/ˈsæt.əl.aɪt/", vi:"vệ tinh", ex:"The satellite orbits the Earth.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"cosmos", ipa:"/ˈkɒz.mɒs/", vi:"vũ trụ", ex:"The cosmos contains billions of galaxies.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"velocity", ipa:"/vəˈlɒs.ə.ti/", vi:"vận tốc", ex:"The rocket reached a high velocity.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"momentum", ipa:"/məˈmen.təm/", vi:"động lượng", ex:"The ball gained momentum rolling downhill.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"quantum", ipa:"/ˈkwɒn.təm/", vi:"thuộc về lượng tử", ex:"Quantum physics is complex and fascinating.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"radiation", ipa:"/ˌreɪ.diˈeɪ.ʃən/", vi:"bức xạ", ex:"The sun emits harmful radiation.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"spectrum", ipa:"/ˈspek.trəm/", vi:"quang phổ, dải", ex:"Light can be split into a spectrum of colors.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"magnetic field", ipa:"/mæɡˈnet.ɪk fiːld/", vi:"từ trường", ex:"The Earth's magnetic field protects us from solar wind.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"wavelength", ipa:"/ˈweɪv.leŋθ/", vi:"bước sóng", ex:"Different colors have different wavelengths.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"nucleus", ipa:"/ˈnjuː.kli.əs/", vi:"hạt nhân", ex:"The nucleus is at the center of an atom.", cat:"Astronomy & Physics", level:"Nâng cao"},
+  {w:"celestial", ipa:"/səˈles.ti.əl/", vi:"thuộc thiên thể", ex:"Stars and planets are celestial bodies.", cat:"Astronomy & Physics", level:"Nâng cao"},
+
+  // ===== NÂNG CAO: Idioms & Fixed Expressions =====
+  {w:"break the ice", ipa:"/breɪk ðə aɪs/", vi:"phá vỡ sự ngại ngùng ban đầu", ex:"He told a joke to break the ice.", cat:"Idioms", level:"Nâng cao"},
+  {w:"hit the books", ipa:"/hɪt ðə bʊks/", vi:"học hành chăm chỉ", ex:"She needs to hit the books before the exam.", cat:"Idioms", level:"Nâng cao"},
+  {w:"under the weather", ipa:"/ˈʌn.dər ðə ˈweð.ər/", vi:"cảm thấy không khỏe", ex:"I'm feeling a bit under the weather today.", cat:"Idioms", level:"Nâng cao"},
+  {w:"once in a blue moon", ipa:"/wʌns ɪn ə bluː muːn/", vi:"hiếm khi xảy ra", ex:"We only eat out once in a blue moon.", cat:"Idioms", level:"Nâng cao"},
+  {w:"cost an arm and a leg", ipa:"/kɒst ən ɑːm ənd ə leɡ/", vi:"rất đắt đỏ", ex:"That car cost an arm and a leg.", cat:"Idioms", level:"Nâng cao"},
+  {w:"bite the bullet", ipa:"/baɪt ðə ˈbʊl.ɪt/", vi:"chấp nhận điều khó khăn", ex:"He had to bite the bullet and apologize.", cat:"Idioms", level:"Nâng cao"},
+  {w:"spill the beans", ipa:"/spɪl ðə biːnz/", vi:"tiết lộ bí mật", ex:"She accidentally spilled the beans about the surprise.", cat:"Idioms", level:"Nâng cao"},
+  {w:"piece of cake", ipa:"/piːs əv keɪk/", vi:"việc dễ dàng", ex:"The test was a piece of cake.", cat:"Idioms", level:"Nâng cao"},
+  {w:"hit the nail on the head", ipa:"/hɪt ðə neɪl ɒn ðə hed/", vi:"nói chính xác vấn đề", ex:"You hit the nail on the head with that comment.", cat:"Idioms", level:"Nâng cao"},
+  {w:"let the cat out of the bag", ipa:"/let ðə kæt aʊt əv ðə bæɡ/", vi:"để lộ bí mật", ex:"He let the cat out of the bag about the party.", cat:"Idioms", level:"Nâng cao"},
+  {w:"on the same page", ipa:"/ɒn ðə seɪm peɪdʒ/", vi:"cùng chung quan điểm", ex:"Let's make sure we're on the same page before we start.", cat:"Idioms", level:"Nâng cao"},
+  {w:"a blessing in disguise", ipa:"/ə ˈbles.ɪŋ ɪn dɪsˈɡaɪz/", vi:"điều may mắn trá hình", ex:"Losing that job was a blessing in disguise.", cat:"Idioms", level:"Nâng cao"},
+  {w:"back to square one", ipa:"/bæk tuː skweər wʌn/", vi:"quay lại từ đầu", ex:"The plan failed, so we're back to square one.", cat:"Idioms", level:"Nâng cao"},
+  {w:"burn the midnight oil", ipa:"/bɜːn ðə ˈmɪd.naɪt ɔɪl/", vi:"thức khuya làm việc", ex:"She burned the midnight oil to finish the report.", cat:"Idioms", level:"Nâng cao"},
+  {w:"cut corners", ipa:"/kʌt ˈkɔː.nəz/", vi:"làm tắt, tiết kiệm không đúng cách", ex:"They cut corners to save money on the project.", cat:"Idioms", level:"Nâng cao"},
+  {w:"get cold feet", ipa:"/ɡet kəʊld fiːt/", vi:"trở nên lo sợ, chùn bước", ex:"He got cold feet before the wedding.", cat:"Idioms", level:"Nâng cao"},
+  {w:"in the loop", ipa:"/ɪn ðə luːp/", vi:"được thông báo, cập nhật thông tin", ex:"Please keep me in the loop about the project.", cat:"Idioms", level:"Nâng cao"},
+  {w:"think outside the box", ipa:"/θɪŋk aʊtˈsaɪd ðə bɒks/", vi:"suy nghĩ sáng tạo, khác biệt", ex:"The team needs to think outside the box.", cat:"Idioms", level:"Nâng cao"},
+];
+
+const GRAMMAR = [
+  {title:"Thì hiện tại đơn (Present Simple)", badge:"Cơ bản",
+    body:"Dùng để diễn tả thói quen, sự thật hiển nhiên, lịch trình cố định. Công thức: S + V(s/es) với ngôi thứ 3 số ít.",
+    ex:"She works at a bank. / The sun rises in the east."},
+  {title:"Thì hiện tại tiếp diễn (Present Continuous)", badge:"Cơ bản",
+    body:"Diễn tả hành động đang xảy ra tại thời điểm nói, hoặc kế hoạch trong tương lai gần. Công thức: S + am/is/are + V-ing.",
+    ex:"I am studying English right now. / We are meeting them tomorrow."},
+  {title:"Thì quá khứ đơn (Past Simple)", badge:"Cơ bản",
+    body:"Diễn tả hành động đã xảy ra và kết thúc trong quá khứ, có thời gian xác định. Công thức: S + V-ed (hoặc động từ bất quy tắc).",
+    ex:"They visited Hanoi last summer."},
+  {title:"Thì hiện tại hoàn thành (Present Perfect)", badge:"Trung cấp",
+    body:"Diễn tả hành động xảy ra trong quá khứ nhưng liên quan/ảnh hưởng đến hiện tại, không rõ thời điểm cụ thể. Công thức: S + have/has + V3.",
+    ex:"I have lived here for five years."},
+  {title:"Thì tương lai đơn (Future Simple)", badge:"Cơ bản",
+    body:"Diễn tả dự đoán, quyết định tức thời trong tương lai. Công thức: S + will + V(nguyên mẫu).",
+    ex:"I think it will rain tomorrow."},
+  {title:"So sánh hơn và so sánh nhất", badge:"Trung cấp",
+    body:"So sánh hơn: adj + er / more + adj + than. So sánh nhất: the + adj + est / the most + adj.",
+    ex:"This book is more interesting than that one. / She is the tallest student in class."},
+  {title:"Câu điều kiện loại 1 và 2", badge:"Nâng cao",
+    body:"Loại 1 (có thể xảy ra ở hiện tại/tương lai): If + hiện tại đơn, S + will + V. Loại 2 (giả định trái thực tế hiện tại): If + quá khứ đơn, S + would + V.",
+    ex:"If it rains, I will stay home. / If I had more time, I would travel more."},
+  {title:"Câu bị động (Passive Voice)", badge:"Nâng cao",
+    body:"Dùng khi muốn nhấn mạnh đối tượng chịu tác động thay vì người thực hiện hành động. Công thức: S + be + V3 (+ by O).",
+    ex:"The letter was written by Anna. / This house was built in 1990."},
+];
+
+/* ===================== STATE ===================== */
+let currentCategory = "All";
+let currentLevel = "All";
+let currentIndex = 0;
+let cardsLearned = new Set();
+let filteredCards = [];
+let quizScoreHistory = [];
+let quizStreak = 0;
+
+function filterCards(){
+  filteredCards = VOCAB.filter(v =>
+    (currentCategory === "All" || v.cat === currentCategory) &&
+    (currentLevel === "All" || v.level === currentLevel)
+  );
+  if(filteredCards.length === 0) filteredCards = VOCAB.slice();
+}
+
+/* ===================== PERSISTENCE (localStorage) ===================== */
+const STORAGE_KEY = "eng-notebook-progress-v1";
+let storageAvailable = true;
+
+function saveProgress(){
+  if(!storageAvailable) return;
+  try{
+    const payload = {
+      cardsLearned: [...cardsLearned],
+      quizScoreHistory: quizScoreHistory,
+      quizStreak: quizStreak,
+      currentCategory: currentCategory,
+      currentLevel: currentLevel,
+      currentIndex: currentIndex,
+      savedAt: Date.now()
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  }catch(err){
+    // Có thể do trình duyệt chặn localStorage (chế độ ẩn danh, sandbox xem trước, v.v.)
+    storageAvailable = false;
+    console.log("Không thể lưu tiến trình vào localStorage:", err);
+  }
+}
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    cardsLearned = new Set(data.cardsLearned || []);
+    quizScoreHistory = Array.isArray(data.quizScoreHistory) ? data.quizScoreHistory : [];
+    quizStreak = typeof data.quizStreak === "number" ? data.quizStreak : 0;
+    currentCategory = data.currentCategory || "All";
+    currentLevel = data.currentLevel || "All";
+    currentIndex = typeof data.currentIndex === "number" ? data.currentIndex : 0;
+  }catch(err){
+    storageAvailable = false;
+    console.log("Không thể đọc tiến trình đã lưu (sẽ dùng phiên tạm):", err);
+  }
+}
+
+function clearProgress(){
+  cardsLearned.clear();
+  quizScoreHistory = [];
+  quizStreak = 0;
+  currentIndex = 0;
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(err){ /* bỏ qua nếu không có storage */ }
+}
+
+function refreshStatDisplays(){
+  document.getElementById("statCards").textContent = cardsLearned.size;
+  const best = quizScoreHistory.length ? Math.max(...quizScoreHistory) : 0;
+  document.getElementById("statQuiz").textContent = best + "%";
+  document.getElementById("statStreak").textContent = quizStreak;
+}
+
+loadProgress();
+
+/* ===================== TABS ===================== */
+document.querySelectorAll(".tab-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-"+btn.dataset.tab).classList.add("active");
+    if(btn.dataset.tab === "quiz" && !document.getElementById("quizArea").dataset.started){
+      startQuiz();
+    }
+  });
+});
+
+/* ===================== FLASHCARDS ===================== */
+const categorySelect = document.getElementById("categorySelect");
+const categories = ["All", ...new Set(VOCAB.map(v=>v.cat))];
+categories.forEach(c=>{
+  const opt = document.createElement("option");
+  opt.value = c; opt.textContent = c === "All" ? "Tất cả chủ đề" : c;
+  categorySelect.appendChild(opt);
+});
+categorySelect.value = currentCategory;
+categorySelect.addEventListener("change", ()=>{
+  currentCategory = categorySelect.value;
+  currentIndex = 0;
+  filterCards();
+  renderCard();
+  saveProgress();
+});
+
+const levelSelect = document.getElementById("levelSelect");
+const LEVELS = ["All", "Cơ bản", "Trung cấp", "Nâng cao"];
+LEVELS.forEach(lv=>{
+  const opt = document.createElement("option");
+  opt.value = lv; opt.textContent = lv === "All" ? "Tất cả cấp độ" : lv;
+  levelSelect.appendChild(opt);
+});
+levelSelect.value = currentLevel;
+levelSelect.addEventListener("change", ()=>{
+  currentLevel = levelSelect.value;
+  currentIndex = 0;
+  filterCards();
+  renderCard();
+  saveProgress();
+});
+
+const flashcardEl = document.getElementById("flashcard");
+flashcardEl.addEventListener("click", (e)=>{
+  if(e.target.closest("#speakBtn")) return;
+  flashcardEl.classList.toggle("flipped");
+  if(flashcardEl.classList.contains("flipped")){
+    const w = filteredCards[currentIndex].w;
+    if(!cardsLearned.has(w)){
+      cardsLearned.add(w);
+      document.getElementById("statCards").textContent = cardsLearned.size;
+      saveProgress();
+    }
+  }
+});
+
+document.getElementById("speakBtn").addEventListener("click", ()=>{
+  const word = filteredCards[currentIndex].w;
+  speak(word);
+});
+
+function speak(text){
+  try{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.9;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }catch(err){ console.log("Speech not supported", err); }
+}
+
+function renderCard(){
+  if(filteredCards.length === 0) filterCards();
+  const c = filteredCards[currentIndex];
+  flashcardEl.classList.remove("flipped");
+  document.getElementById("cardTag").textContent = c.cat + " · " + c.level;
+  document.getElementById("cardWord").textContent = c.w;
+  document.getElementById("cardIpa").textContent = c.ipa;
+  document.getElementById("cardMeaning").textContent = c.vi;
+  document.getElementById("cardExample").textContent = "\u201C" + c.ex + "\u201D";
+  document.getElementById("cardCounter").textContent = (currentIndex+1) + " / " + filteredCards.length;
+  document.getElementById("cardProgressFill").style.width = (((currentIndex+1)/filteredCards.length)*100) + "%";
+}
+
+document.getElementById("prevCardBtn").addEventListener("click", ()=>{
+  currentIndex = (currentIndex - 1 + filteredCards.length) % filteredCards.length;
+  renderCard();
+  saveProgress();
+});
+document.getElementById("nextCardBtn").addEventListener("click", ()=>{
+  currentIndex = (currentIndex + 1) % filteredCards.length;
+  renderCard();
+  saveProgress();
+});
+document.getElementById("shuffleBtn").addEventListener("click", ()=>{
+  for(let i=filteredCards.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [filteredCards[i], filteredCards[j]] = [filteredCards[j], filteredCards[i]];
+  }
+  currentIndex = 0;
+  renderCard();
+  saveProgress();
+});
+document.getElementById("resetProgressBtn").addEventListener("click", ()=>{
+  if(!confirm("Xóa toàn bộ tiến trình học (thẻ đã học, điểm quiz, chuỗi đúng)?")) return;
+  clearProgress();
+  refreshStatDisplays();
+  filterCards();
+  renderCard();
+});
+
+filterCards();
+currentIndex = Math.min(currentIndex, Math.max(filteredCards.length - 1, 0));
+renderCard();
+refreshStatDisplays();
+
+/* ===================== WORD LIST ===================== */
+let listLevel = "All";
+const listLevelSelect = document.getElementById("listLevelSelect");
+LEVELS.forEach(lv=>{
+  const opt = document.createElement("option");
+  opt.value = lv; opt.textContent = lv === "All" ? "Tất cả cấp độ" : lv;
+  listLevelSelect.appendChild(opt);
+});
+listLevelSelect.addEventListener("change", ()=>{
+  listLevel = listLevelSelect.value;
+  renderWordGrid(document.getElementById("searchInput").value);
+});
+
+function renderWordGrid(filterText=""){
+  const grid = document.getElementById("wordGrid");
+  grid.innerHTML = "";
+  const q = filterText.trim().toLowerCase();
+  const results = VOCAB.filter(v =>
+    (listLevel === "All" || v.level === listLevel) &&
+    (!q || v.w.toLowerCase().includes(q) || v.vi.toLowerCase().includes(q))
+  );
+  const countEl = document.getElementById("wordCount");
+  if(countEl) countEl.textContent = results.length + " / " + VOCAB.length + " từ";
+  results.forEach(v=>{
+      const div = document.createElement("div");
+      div.className = "word-item";
+      div.innerHTML = `<div class="w">${v.w} <span style="color:var(--ink-soft);font-weight:400;font-size:0.85rem;">${v.ipa}</span></div><div class="m">${v.vi}</div><div style="font-size:0.7rem;color:var(--ink-soft);margin-top:4px;">${v.cat} · ${v.level}</div>`;
+      grid.appendChild(div);
+    });
+}
+document.getElementById("searchInput").addEventListener("input", (e)=> renderWordGrid(e.target.value));
+renderWordGrid();
+
+
+/* ===================== QUIZ ===================== */
+const quizArea = document.getElementById("quizArea");
+let quizQuestions = [];
+let quizIndex = 0;
+let quizCorrect = 0;
+
+function buildQuizQuestions(n=10){
+  const pool = VOCAB.slice();
+  for(let i=pool.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, n).map(correct=>{
+    const wrongs = VOCAB.filter(v=>v.w!==correct.w)
+      .sort(()=>Math.random()-0.5).slice(0,3);
+    const options = [correct, ...wrongs].sort(()=>Math.random()-0.5);
+    return { question: correct, options };
+  });
+}
+
+function startQuiz(){
+  quizArea.dataset.started = "1";
+  quizQuestions = buildQuizQuestions(10);
+  quizIndex = 0;
+  quizCorrect = 0;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion(){
+  if(quizIndex >= quizQuestions.length){
+    renderQuizResult();
+    return;
+  }
+  const q = quizQuestions[quizIndex];
+  quizArea.innerHTML = `
+    <div class="quiz-box">
+      <div class="quiz-progress">Câu ${quizIndex+1} / ${quizQuestions.length} · Chủ đề: ${q.question.cat}</div>
+      <div class="quiz-question">"${q.question.w}" nghĩa là gì?</div>
+      <div class="quiz-options" id="quizOptions"></div>
+    </div>
+  `;
+  const optsWrap = document.getElementById("quizOptions");
+  q.options.forEach(opt=>{
+    const b = document.createElement("button");
+    b.className = "quiz-option";
+    b.textContent = opt.vi;
+    b.addEventListener("click", ()=> selectAnswer(opt, q.question.vi));
+    optsWrap.appendChild(b);
+  });
+}
+
+function selectAnswer(chosen, correctVi){
+  const buttons = document.querySelectorAll(".quiz-option");
+  buttons.forEach(b=>{
+    b.disabled = true;
+    if(b.textContent === correctVi) b.classList.add("correct");
+    else if(b.textContent === chosen.vi) b.classList.add("wrong");
+  });
+  if(chosen.vi === correctVi){
+    quizCorrect++;
+    quizStreak++;
+  } else {
+    quizStreak = 0;
+  }
+  document.getElementById("statStreak").textContent = quizStreak;
+  saveProgress();
+  setTimeout(()=>{ quizIndex++; renderQuizQuestion(); }, 900);
+}
+
+function renderQuizResult(){
+  const pct = Math.round((quizCorrect/quizQuestions.length)*100);
+  quizScoreHistory.push(pct);
+  const best = Math.max(...quizScoreHistory);
+  document.getElementById("statQuiz").textContent = best + "%";
+  saveProgress();
+  quizArea.innerHTML = `
+    <div class="quiz-box quiz-result">
+      <div class="big">${pct}%</div>
+      <p>Bạn trả lời đúng ${quizCorrect}/${quizQuestions.length} câu.</p>
+      <button class="btn primary" id="retryQuizBtn">🔁 Làm lại bài mới</button>
+    </div>
+  `;
+  document.getElementById("retryQuizBtn").addEventListener("click", startQuiz);
+}
+
+/* ===================== CHATBOX SCENARIOS ===================== */
+const SCENARIOS = [
+  { id:"restaurant", name:"🍽️ Tại nhà hàng", dialogue:[
+    { bot:{en:"Good evening! Table for how many?", vi:"Chào buổi tối! Quý khách đi mấy người ạ?"},
+      options:[{en:"Just one, please.", vi:"Chỉ một người thôi."},{en:"Two, please, by the window if possible.", vi:"Hai người, nếu được cho tôi bàn gần cửa sổ."}]},
+    { bot:{en:"Of course. Here are your menus. Can I get you something to drink first?", vi:"Vâng ạ. Đây là thực đơn. Quý khách dùng gì để uống trước không?"},
+      options:[{en:"Just water for now, thanks.", vi:"Cho tôi nước lọc trước nhé, cảm ơn."},{en:"I'll have an iced tea, please.", vi:"Cho tôi một ly trà đá."}]},
+    { bot:{en:"Great choice. Are you ready to order, or do you need a few more minutes?", vi:"Được ạ. Quý khách gọi món luôn hay cần thêm ít phút?"},
+      options:[{en:"I'll have the grilled chicken, please.", vi:"Cho tôi món gà nướng."},{en:"Could you recommend a popular dish?", vi:"Anh/chị có thể gợi ý món nào ngon không?"}]},
+    { bot:{en:"Excellent choice! Anything else, like an appetizer or dessert?", vi:"Lựa chọn tuyệt vời! Quý khách có muốn thêm món khai vị hay tráng miệng không?"},
+      options:[{en:"No, that's all for now, thank you.", vi:"Không, vậy là đủ rồi, cảm ơn."},{en:"Yes, let's add a soup as well.", vi:"Có, cho tôi thêm một món súp nữa."}]},
+    { bot:{en:"Perfect. Your order will be ready shortly. Enjoy your meal!", vi:"Được ạ. Món ăn sẽ được mang ra ngay. Chúc quý khách ngon miệng!"},
+      options:[{en:"Thank you very much!", vi:"Cảm ơn anh/chị rất nhiều!"}]}
+  ]},
+  { id:"directions", name:"🗺️ Hỏi đường", dialogue:[
+    { bot:{en:"Excuse me, can I help you with something?", vi:"Xin lỗi, tôi có thể giúp gì cho bạn không?"},
+      options:[{en:"Yes, could you tell me how to get to the train station?", vi:"Vâng, bạn có thể chỉ tôi cách đến ga tàu không?"},{en:"I'm looking for the nearest pharmacy.", vi:"Tôi đang tìm nhà thuốc gần nhất."}]},
+    { bot:{en:"Sure! Go straight ahead for two blocks, then turn left at the traffic light.", vi:"Được! Bạn đi thẳng khoảng hai dãy phố rồi rẽ trái ở đèn giao thông."},
+      options:[{en:"Is it within walking distance?", vi:"Có thể đi bộ đến đó không?"},{en:"Should I take a bus instead?", vi:"Tôi nên đi xe buýt thay vào đó không?"}]},
+    { bot:{en:"It's about a 10-minute walk, or you can take bus number 12.", vi:"Đi bộ khoảng 10 phút, hoặc bạn có thể đi xe buýt số 12."},
+      options:[{en:"Great, I'll just walk then. Thank you!", vi:"Tốt, vậy tôi sẽ đi bộ. Cảm ơn bạn!"},{en:"Where can I catch the bus?", vi:"Tôi có thể bắt xe buýt ở đâu?"}]},
+    { bot:{en:"The bus stop is right around the corner, next to the bakery.", vi:"Trạm xe buýt ở ngay góc phố, cạnh tiệm bánh."},
+      options:[{en:"Perfect, thanks so much for your help!", vi:"Tuyệt, cảm ơn bạn rất nhiều vì đã giúp đỡ!"}]},
+    { bot:{en:"You're welcome! Have a safe trip.", vi:"Không có gì! Chúc bạn đi đường an toàn."},
+      options:[{en:"Thanks, you too!", vi:"Cảm ơn, bạn cũng vậy!"}]}
+  ]},
+  { id:"airport", name:"✈️ Tại sân bay", dialogue:[
+    { bot:{en:"Good morning! May I see your passport and ticket, please?", vi:"Chào buổi sáng! Cho tôi xem hộ chiếu và vé của bạn được không?"},
+      options:[{en:"Sure, here you go.", vi:"Vâng, đây ạ."},{en:"Here's my passport. I booked online.", vi:"Đây là hộ chiếu của tôi. Tôi đã đặt vé online."}]},
+    { bot:{en:"Thank you. Do you have any luggage to check in?", vi:"Cảm ơn. Bạn có hành lý ký gửi không?"},
+      options:[{en:"Yes, just one suitcase.", vi:"Có, chỉ một vali thôi."},{en:"No, I only have carry-on baggage.", vi:"Không, tôi chỉ mang hành lý xách tay."}]},
+    { bot:{en:"Alright. Would you prefer a window or an aisle seat?", vi:"Được rồi. Bạn muốn ngồi cạnh cửa sổ hay lối đi?"},
+      options:[{en:"A window seat, please.", vi:"Cho tôi ghế cạnh cửa sổ."},{en:"An aisle seat would be great.", vi:"Ghế lối đi thì tốt hơn."}]},
+    { bot:{en:"Great, here is your boarding pass. The gate closes 30 minutes before departure.", vi:"Được rồi, đây là thẻ lên máy bay của bạn. Cổng sẽ đóng 30 phút trước giờ khởi hành."},
+      options:[{en:"What time does boarding start?", vi:"Mấy giờ bắt đầu lên máy bay?"},{en:"Thank you, where is gate B12?", vi:"Cảm ơn, cổng B12 ở đâu vậy?"}]},
+    { bot:{en:"Boarding starts at 9:40. Have a pleasant flight!", vi:"Bắt đầu lên máy bay lúc 9 giờ 40. Chúc bạn có chuyến bay vui vẻ!"},
+      options:[{en:"Thank you very much!", vi:"Cảm ơn bạn rất nhiều!"}]}
+  ]},
+  { id:"interview", name:"💼 Phỏng vấn xin việc", dialogue:[
+    { bot:{en:"Thanks for coming in today. Can you tell me a bit about yourself?", vi:"Cảm ơn bạn đã đến hôm nay. Bạn có thể giới thiệu đôi chút về bản thân không?"},
+      options:[{en:"Sure, I have three years of experience in marketing.", vi:"Vâng, tôi có ba năm kinh nghiệm trong lĩnh vực marketing."},{en:"I recently graduated and I'm eager to learn.", vi:"Tôi vừa tốt nghiệp và rất mong muốn được học hỏi."}]},
+    { bot:{en:"That's great. Why do you want to work for our company?", vi:"Tuyệt vời. Tại sao bạn muốn làm việc cho công ty chúng tôi?"},
+      options:[{en:"I admire your company's values and growth.", vi:"Tôi rất ngưỡng mộ giá trị và sự phát triển của công ty."},{en:"This role matches my skills perfectly.", vi:"Vị trí này rất phù hợp với kỹ năng của tôi."}]},
+    { bot:{en:"What would you say is your greatest strength?", vi:"Bạn nghĩ điểm mạnh lớn nhất của mình là gì?"},
+      options:[{en:"I'm a fast learner and adapt quickly.", vi:"Tôi học hỏi nhanh và thích nghi tốt."},{en:"I work well under pressure and meet deadlines.", vi:"Tôi làm việc tốt dưới áp lực và luôn đúng hạn."}]},
+    { bot:{en:"Do you have any questions for me?", vi:"Bạn có câu hỏi nào dành cho tôi không?"},
+      options:[{en:"What does a typical day look like in this role?", vi:"Một ngày làm việc điển hình ở vị trí này như thế nào?"},{en:"What are the opportunities for growth here?", vi:"Cơ hội thăng tiến ở đây như thế nào?"}]},
+    { bot:{en:"Great question. We'll be in touch within a week. Thanks again!", vi:"Câu hỏi hay đấy. Chúng tôi sẽ liên hệ lại trong vòng một tuần. Cảm ơn bạn lần nữa!"},
+      options:[{en:"Thank you for your time today!", vi:"Cảm ơn vì thời gian của bạn hôm nay!"}]}
+  ]},
+  { id:"shopping", name:"🛍️ Mua sắm quần áo", dialogue:[
+    { bot:{en:"Hi there! Let me know if you need any help finding something.", vi:"Chào bạn! Cứ nói nếu bạn cần giúp tìm gì nhé."},
+      options:[{en:"I'm looking for a jacket for winter.", vi:"Tôi đang tìm một chiếc áo khoác cho mùa đông."},{en:"Do you have this shirt in a larger size?", vi:"Bạn có chiếc áo này size lớn hơn không?"}]},
+    { bot:{en:"Sure, we have a few options. What size do you usually wear?", vi:"Được, chúng tôi có vài lựa chọn. Bạn thường mặc size nào?"},
+      options:[{en:"I usually wear medium.", vi:"Tôi thường mặc size M."},{en:"I'm not sure, could I try a few sizes?", vi:"Tôi không chắc, tôi có thể thử vài size được không?"}]},
+    { bot:{en:"No problem. The fitting room is right over there.", vi:"Không sao. Phòng thử đồ ở ngay đằng kia."},
+      options:[{en:"Thanks, I'll go try it on.", vi:"Cảm ơn, tôi sẽ đi thử."},{en:"Does this come in another color?", vi:"Cái này có màu khác không?"}]},
+    { bot:{en:"Yes, it also comes in black and navy blue.", vi:"Có, nó còn có màu đen và xanh navy nữa."},
+      options:[{en:"I'll take the navy blue one, please.", vi:"Cho tôi lấy màu xanh navy."},{en:"Is there a discount on this item?", vi:"Món này có được giảm giá không?"}]},
+    { bot:{en:"Great choice! That'll be $45. How would you like to pay?", vi:"Lựa chọn tốt đấy! Giá là 45 đô. Bạn muốn thanh toán như thế nào?"},
+      options:[{en:"By credit card, please.", vi:"Bằng thẻ tín dụng."},{en:"I'll pay in cash.", vi:"Tôi trả bằng tiền mặt."}]}
+  ]},
+  { id:"smalltalk", name:"👋 Làm quen, trò chuyện", dialogue:[
+    { bot:{en:"Hi! I don't think we've met before. I'm Alex.", vi:"Chào! Hình như chúng ta chưa gặp nhau. Mình là Alex."},
+      options:[{en:"Nice to meet you, Alex! I'm Minh.", vi:"Rất vui được gặp bạn, Alex! Mình là Minh."},{en:"Hello Alex, how do you know the host?", vi:"Chào Alex, bạn quen chủ nhà thế nào vậy?"}]},
+    { bot:{en:"Nice to meet you too! So, what do you do for work?", vi:"Rất vui được gặp bạn! Vậy bạn làm công việc gì?"},
+      options:[{en:"I'm a software developer. What about you?", vi:"Mình là lập trình viên phần mềm. Còn bạn thì sao?"},{en:"I'm currently studying at university.", vi:"Mình đang học đại học."}]},
+    { bot:{en:"That sounds interesting! Do you enjoy it?", vi:"Nghe thú vị đấy! Bạn có thích công việc/việc học đó không?"},
+      options:[{en:"Yes, I really enjoy the challenges.", vi:"Có, mình thực sự thích những thử thách trong đó."},{en:"It's tough sometimes, but rewarding.", vi:"Đôi khi khá khó khăn, nhưng xứng đáng."}]},
+    { bot:{en:"I totally understand. What do you like to do in your free time?", vi:"Mình hoàn toàn hiểu. Bạn thích làm gì lúc rảnh rỗi?"},
+      options:[{en:"I love hiking and photography.", vi:"Mình thích leo núi và chụp ảnh."},{en:"I usually read or watch movies.", vi:"Mình thường đọc sách hoặc xem phim."}]},
+    { bot:{en:"That's great! It was really nice talking with you.", vi:"Tuyệt quá! Rất vui khi được trò chuyện cùng bạn."},
+      options:[{en:"Same here! Let's keep in touch.", vi:"Mình cũng vậy! Hãy giữ liên lạc nhé."}]}
+  ]}
+];
+
+let currentScenario = null;
+let chatIndex = 0;
+
+const scenarioSelect = document.getElementById("scenarioSelect");
+SCENARIOS.forEach(s=>{
+  const opt = document.createElement("option");
+  opt.value = s.id; opt.textContent = s.name;
+  scenarioSelect.appendChild(opt);
+});
+
+const chatWindow = document.getElementById("chatWindow");
+const chatChips = document.getElementById("chatChips");
+const chatForm = document.getElementById("chatForm");
+const chatFreeInput = document.getElementById("chatFreeInput");
+
+function appendMsg(kind, text, viSub){
+  const div = document.createElement("div");
+  div.className = "msg " + kind;
+  div.innerHTML = text + (viSub ? `<span class="vi-sub">${viSub}</span>` : "");
+  chatWindow.appendChild(div);
+  chatWindow.scrollTop = chatWindow.scrollHeight;
+}
+
+function loadScenario(id){
+  currentScenario = SCENARIOS.find(s=>s.id===id) || SCENARIOS[0];
+  chatIndex = 0;
+  chatWindow.innerHTML = "";
+  appendMsg("system", "▶ Bắt đầu hội thoại: " + currentScenario.name);
+  showBotStep();
+}
+
+function showBotStep(){
+  if(!currentScenario) return;
+  if(chatIndex >= currentScenario.dialogue.length){
+    appendMsg("system", "🎉 Bạn đã hoàn thành hội thoại này! Hãy thử lại hoặc chọn tình huống khác để luyện thêm.");
+    chatChips.innerHTML = "";
+    return;
+  }
+  const step = currentScenario.dialogue[chatIndex];
+  appendMsg("bot", step.bot.en, step.bot.vi);
+  renderChips(step.options);
+}
+
+function renderChips(options){
+  chatChips.innerHTML = "";
+  options.forEach(opt=>{
+    const chip = document.createElement("button");
+    chip.className = "chip";
+    chip.textContent = opt.en;
+    chip.title = opt.vi;
+    chip.addEventListener("click", ()=>{
+      appendMsg("user", opt.en);
+      chatIndex++;
+      chatChips.innerHTML = "";
+      setTimeout(showBotStep, 500);
+    });
+    chatChips.appendChild(chip);
+  });
+}
+
+scenarioSelect.addEventListener("change", ()=> loadScenario(scenarioSelect.value));
+document.getElementById("restartScenarioBtn").addEventListener("click", ()=>{
+  if(currentScenario) loadScenario(currentScenario.id);
+});
+
+chatForm.addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const val = chatFreeInput.value.trim();
+  if(!val || !currentScenario) return;
+  appendMsg("user", val);
+  chatFreeInput.value = "";
+  const step = currentScenario.dialogue[chatIndex];
+  if(step && step.options && step.options.length){
+    appendMsg("system", "💡 Gợi ý câu trả lời mẫu: \"" + step.options[0].en + "\" (" + step.options[0].vi + ")");
+  }
+  chatIndex++;
+  chatChips.innerHTML = "";
+  setTimeout(showBotStep, 700);
+});
+
+loadScenario(SCENARIOS[0].id);
+
+/* ===================== GRAMMAR ===================== */
+const grammarList = document.getElementById("grammarList");
+GRAMMAR.forEach((g, idx)=>{
+  const item = document.createElement("div");
+  item.className = "accordion-item";
+  item.innerHTML = `
+    <div class="accordion-head">
+      <div><span class="badge">${g.badge}</span>${g.title}</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="accordion-body">
+      <p>${g.body}</p>
+      <div class="ex">Ví dụ: ${g.ex}</div>
+    </div>
+  `;
+  item.querySelector(".accordion-head").addEventListener("click", ()=>{
+    item.classList.toggle("open");
+  });
+  grammarList.appendChild(item);
+});
+</script>
+</body>
+</html>
